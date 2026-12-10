@@ -179,6 +179,30 @@
   const tempOf = t => (t[1] === 'S' ? 'S' + t[3] : 'N' + t[2]);
   const styleOf = t => STYLES.find(s => s.types.includes(t));
 
-  const API = { TYPES, FN, ROLE, GRIP, STYLES, TEMPS, tempOf, styleOf };
+
+  // DCNH subtypes (Gulenko). Three axes, each scaled to -1..1:
+  //   approach (+) vs distance (-), closure/push-to-finish (+) vs open/initiating (-), connect with people (+) vs independent (-).
+  // Part 1 alone: E/I, J/P and F/T letters. With Big Five: averaged with Extraversion, Conscientiousness minus Openness, Agreeableness.
+  // The letter/Big Five mapping is this project's own reading of DCNH, not a validated scoring key.
+  const SUBTYPES = {
+    D: { name: 'Dominant', th: 'ผู้นำพา', sign: [1, 1, 1], note: 'เข้าหาคน ผลักงานให้ถึงเป้า และดึงคนเข้ามาร่วมด้วย มักเป็นคนประสานและพาทีมไปให้ถึงปลายทาง' },
+    C: { name: 'Creative', th: 'ผู้ริเริ่ม', sign: [1, -1, -1], note: 'เข้าหาคน ชอบเริ่มสิ่งใหม่และลองหลายทาง ทำงานได้อย่างอิสระโดยไม่ต้องรอใคร' },
+    N: { name: 'Normalizing', th: 'ผู้วางมาตรฐาน', sign: [-1, 1, -1], note: 'ทำงานแบบเว้นระยะ วางระบบให้เรียบร้อย รักษาคุณภาพ และทำต่อเนื่องจนจบ' },
+    H: { name: 'Harmonizing', th: 'ผู้ประสานบรรยากาศ', sign: [-1, -1, 1], note: 'ทำงานแบบเว้นระยะ เปิดกว้าง และทำให้คนรอบตัวสบายใจ ช่วยลดแรงตึงในกลุ่ม' },
+  };
+  const AXES = [['เข้าหาคน', 'เว้นระยะ'], ['ผลักงานให้จบ', 'เปิดกว้าง ชอบริเริ่ม'], ['เชื่อมกับคน', 'ทำงานอิสระ']];
+  function subtype(dims, domains) {
+    const clip = v => Math.max(-1, Math.min(1, v));
+    let ax = [dims.EI / 5, dims.JP / 5, -dims.TF / 5];
+    if (domains) {
+      const bf = [clip((domains.E - 72) / 24), clip((domains.C - domains.O) / 48), clip((domains.A - 72) / 24)];
+      ax = ax.map((v, i) => (v + bf[i]) / 2);
+    }
+    const ranked = Object.keys(SUBTYPES).map(k => ({ k, ...SUBTYPES[k], score: SUBTYPES[k].sign.reduce((a, s, i) => a + s * ax[i], 0) / 3 }))
+      .sort((a, b) => b.score - a.score);
+    return { main: ranked[0], second: ranked[1], axes: ax.map((v, i) => ({ v, label: Math.abs(v) < 0.15 ? 'ก้ำกึ่ง' : v > 0 ? AXES[i][0] : AXES[i][1], pair: AXES[i] })), full: !!domains };
+  }
+
+  const API = { TYPES, FN, ROLE, GRIP, STYLES, TEMPS, tempOf, styleOf, SUBTYPES, subtype };
   if (typeof module !== 'undefined') module.exports = API; else root.Report = API;
 })(this);

@@ -350,12 +350,13 @@ function resultView() {
     return `ตัวอักษรต่างกัน: ${ls} · ฟังก์ชันหลัก/เสริม ${d1}-${a1} เทียบกับ ${d2}-${a2}`; };
   const alts = r.ranked.map(x => x.type).filter(x => x !== t).slice(0, 3);
   const bf = B.score(S.bf);
-  const secs = [['ov', 'ภาพรวม'], ['fn', 'ฟังก์ชัน'], ['sw', 'จุดแข็ง/จุดระวัง'], ['gr', 'ตอนเครียด'], ['wk', 'การทำงาน'], ['rl', 'ความสัมพันธ์'], ['cr', 'อาชีพ'], ['gw', 'การเติบโต'], ['dm', 'มิติ'], ['al', 'ไทป์ใกล้เคียง'], ...(S.peek ? [] : [['bf', 'Big Five']])];
+  const sub = R.subtype(r.dims, bf && bf.domains);
+  const secs = [['ov', 'ภาพรวม'], ...(S.peek ? [] : [['sub', 'Subtype']]), ['fn', 'ฟังก์ชัน'], ['sw', 'จุดแข็ง/จุดระวัง'], ['gr', 'ตอนเครียด'], ['wk', 'การทำงาน'], ['rl', 'ความสัมพันธ์'], ['cr', 'อาชีพ'], ['gw', 'การเติบโต'], ['dm', 'มิติ'], ['al', 'ไทป์ใกล้เคียง'], ...(S.peek ? [] : [['bf', 'Big Five']])];
   view.innerHTML = `${S.peek ? `<div class="callout">คุณกำลังอ่านรายงานของ <b>${t}</b> เพื่อเปรียบเทียบ ผลของคุณคือ <b>${mine}</b> <button class="btn ghost sm" id="back-mine">กลับไปผลของฉัน</button></div>` : ''}
     <div class="sec">${S.peek ? 'รายงานไทป์' : 'รายงานผลของคุณ'}</div><div class="type">${t}</div>
     <p class="tname">${esc(T.name)}</p>
     <p>${esc(E.DESC[t])}</p>
-    <div class="chips"><span class="chip">${esc(temp.name)}</span><span class="chip">${esc(style.name)}</span>${S.peek ? '' : `<span class="chip">ความชัดของผล: ${clarity}</span>`}</div>
+    <div class="chips"><span class="chip">${esc(temp.name)}</span><span class="chip">${esc(style.name)}</span>${S.peek ? '' : `<span class="chip">Subtype: ${sub.main.name}</span><span class="chip">ความชัดของผล: ${clarity}</span>`}</div>
     ${!S.peek && S.chosen === 'none' ? '<p class="small muted">คุณบอกว่าคำอธิบายไม่ตรงสักข้อ ผลนี้จึงมาจากคะแนนอย่างเดียว ลองอ่านไทป์ใกล้เคียงท้ายรายงานประกอบ</p>' : ''}
     ${S.peek ? '' : compareNote(mine)}
     ${S.peek || bf ? '' : '<div class="callout small">ผลนี้มาจากส่วนที่ 1 ทำ <b>ส่วนที่ 2 (Big Five 120 ข้อ)</b> ต่อเพื่อให้รายงานและ PDF ละเอียดขึ้นอีก 30 ด้าน <button class="btn ghost sm" data-go="bf">ไปที่ส่วนที่ 2</button></div>'}
@@ -363,6 +364,11 @@ function resultView() {
 
     <h3 id="s-ov">ภาพรวม</h3><p>${esc(T.core)}</p>
     <p class="small muted">${esc(temp.name)}: ${esc(temp.note)} · ${esc(style.name)}: ${esc(style.note)}</p>
+    ${S.peek ? '' : `<h3 id="s-sub">Subtype แบบ DCNH</h3>
+    <p><b>${sub.main.name} · ${esc(sub.main.th)}</b> <span class="small muted">(รอง: ${sub.second.name})</span></p>
+    <p>${esc(sub.main.note)}</p>
+    <table class="cmp"><tr><th>แกน</th><th>ผลของคุณ</th></tr>${sub.axes.map(a => `<tr><td>${esc(a.pair[0])} หรือ ${esc(a.pair[1])}</td><td>${esc(a.label)}</td></tr>`).join('')}</table>
+    <p class="small muted">${sub.full ? 'คิดจากคำตอบส่วนที่ 1 ร่วมกับ Big Five ส่วนที่ 2' : 'ผลเบื้องต้นจากส่วนที่ 1 เท่านั้น ทำส่วนที่ 2 ให้ครบแล้วผลจะแม่นขึ้น'} · Subtype ระบบ DCNH ของ Gulenko แบ่งแต่ละไทป์เป็น 4 แบบตามวิธีทำงานกับคนและงาน การคิดคะแนนในแบบประเมินนี้เป็นการตีความของโปรเจกต์เอง ยังไม่มีงานวิจัยยืนยัน</p>`}
 
     <h3 id="s-fn">ลำดับฟังก์ชันการรู้คิด</h3>
     <p class="small muted">ทุกคนใช้ทั้ง 8 ฟังก์ชัน แต่แต่ละไทป์มี 4 ตัวหลักที่เรียงลำดับความถนัดไว้แบบนี้</p>

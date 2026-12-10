@@ -18,6 +18,7 @@
   // Layout follows the project's full personality profile: header card, numbered sections, Big Five tables, method, sources.
   function blocks({ name, type, r, E, R, B, bf, quality }) {
     const T = R.TYPES[type], st = E.TYPES[type], temp = R.TEMPS[R.tempOf(type)], style = R.styleOf(type), grip = R.GRIP[st[3]];
+    const sub = R.subtype(r.dims, bf && bf.domains);
     const date = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
     const lvl = n => n >= 5 ? 'ชัดมาก' : n >= 3 ? 'ชัด' : n >= 1 ? 'เล็กน้อย' : 'ก้ำกึ่ง';
     const clarity = r.gap >= 0.08 ? 'ชัด' : r.gap >= 0.03 ? 'ค่อนข้างชัด' : 'ก้ำกึ่งกับไทป์ใกล้เคียง';
@@ -30,12 +31,13 @@
       <div class="pd-name">${esc(name)}</div>
       <div class="pd-card"><div class="pd-l"><div class="pd-type">${type}</div><div class="pd-fns">${st.join(' – ')}</div><div class="pd-small">ความชัดของผล: ${clarity}</div></div>
         <div class="pd-r"><div class="pd-tname">${esc(T.name)}</div><p>${esc(E.DESC[type])}</p>
-        <div class="pd-chips"><span>${esc(temp.name)}</span><span>${esc(style.name)}</span>${bf ? B.ORDER.map(d => `<span>${d} ${B.domainLevel(bf.domains[d])}</span>`).join('') : ''}</div></div></div>`);
+        <div class="pd-chips"><span>${esc(temp.name)}</span><span>${esc(style.name)}</span><span>${sub.main.name}</span>${bf ? B.ORDER.map(d => `<span>${d} ${B.domainLevel(bf.domains[d])}</span>`).join('') : ''}</div></div></div>`);
 
     out.push(`${H('ภาพรวม')}<p>${esc(T.core)}</p>
       <table><tr><th style="width:30%">กรอบแนวคิด</th><th style="width:26%">ผล</th><th>ความหมาย</th></tr>
       <tr><td>Temperament (Keirsey)</td><td>${esc(temp.name)}</td><td>${esc(temp.note)}</td></tr>
       <tr><td>Interaction Style (Berens)</td><td>${esc(style.name)}</td><td>${esc(style.note)}</td></tr>
+      <tr><td>Subtype แบบ DCNH (Gulenko)</td><td>${sub.main.name} (รอง: ${sub.second.name})</td><td>${esc(sub.main.note)} ${sub.axes.map(a => esc(a.pair[0] + '/' + a.pair[1] + ': ' + a.label)).join(' · ')} ${sub.full ? 'เป็นการประเมินเบื้องต้น' : 'ผลเบื้องต้นจากส่วนที่ 1 เท่านั้น'}</td></tr>
       ${bf ? B.ORDER.map(d => `<tr><td>${esc(B.DOMAINS[d].th)}</td><td>${B.domainLevel(bf.domains[d])} · ${bf.domains[d]}/120</td><td>${esc(B.domainText(d, bf.domains[d]))}</td></tr>`).join('') : ''}</table>`);
 
     out.push(`${H('ลำดับฟังก์ชันการรู้คิด')}<p class="pd-muted">ทุกคนใช้ทั้ง 8 ฟังก์ชัน แต่แต่ละไทป์มี 4 ตัวหลักที่เรียงลำดับความถนัดไว้ ตัวแรกคือสิ่งที่ใช้เป็นธรรมชาติที่สุด ตัวที่สี่คือจุดที่เปราะบางเมื่อเครียด</p>
@@ -90,6 +92,7 @@
     out.push(`${H('วิธีการประเมินและข้อจำกัด')}<ul>
       <li><b>ส่วนที่ 1 ไทป์บุคลิกภาพ:</b> คำถามเขียนขึ้นใหม่ตามกรอบแนวคิดไทปของ Jung, ลำดับฟังก์ชัน, In the Grip, Interaction Styles และ Temperament ลำดับคำถามสุ่มสำหรับแต่ละคน และไม่บอกว่าข้อไหนวัดอะไร เพื่อลดการตอบให้ได้ไทป์ที่อยากเป็น ระบบถามต่อเฉพาะจุดที่ก้ำกึ่ง แล้วให้ผู้ตอบเลือกคำอธิบายที่ตรงที่สุดเอง (Best-Fit)</li>
       ${bf ? `<li><b>ส่วนที่ 2 Big Five:</b> ใช้ข้อคำถาม IPIP-NEO-120 (Johnson, 2014) ซึ่งเป็นสาธารณสมบัติ ค่าความเที่ยงของด้านย่อยในต้นฉบับภาษาอังกฤษเฉลี่ยประมาณ .76 ฉบับภาษาไทยแปลเพื่อโปรเจกต์นี้และยังไม่ผ่านการตรวจทางวิชาการ ระดับอ่านจากคะแนนดิบ เพราะยังไม่มีเกณฑ์เทียบกับกลุ่มคนไทย</li>` : ''}
+      <li><b>Subtype แบบ DCNH:</b> คิดจาก 3 แกน คือเข้าหาคนหรือเว้นระยะ ผลักงานให้จบหรือเปิดกว้าง และเชื่อมกับคนหรือทำงานอิสระ ใช้ตัวอักษร E/I, J/P, T/F จากส่วนที่ 1${bf ? ' เฉลี่ยกับ Extraversion, Conscientiousness เทียบกับ Openness และ Agreeableness จากส่วนที่ 2' : ''} วิธีคิดนี้เป็นการตีความของโปรเจกต์เอง ระบบ DCNH ยังไม่มีงานวิจัยรองรับ และข้อมูลส่วนใหญ่มาจากแหล่งชุมชน</li>
       ${quality ? `<li><b>คุณภาพคำตอบ:</b> ${esc(quality)}</li>` : ''}
       <li><b>ข้อมูลที่ใช้:</b> คำตอบของผู้ทำเองทั้งหมด (Self-Report) คิดคะแนนอัตโนมัติในเบราว์เซอร์ของผู้ทำ ไม่มีการส่งคำตอบไปที่ไหน</li>
       <li><b>ข้อควรรู้ทางวิชาการ:</b> Big Five เป็นกรอบที่มีงานวิจัยรองรับมากที่สุด ส่วนทฤษฎีลำดับฟังก์ชันยังมีงานวิจัยรองรับไม่มาก และคนจำนวนมากได้ไทป์ต่างไปเมื่อทำซ้ำ ให้ใช้ไทป์เป็นภาษาสำหรับทำความเข้าใจตัวเอง ไม่ใช่ป้ายที่ตายตัว</li>
@@ -106,6 +109,7 @@
       <li>Jung, C. G. (1921/1971). <i>Psychological Types</i>. Princeton University Press.</li>
       <li>Beebe, J. (2017). <i>Energies and Patterns in Psychological Type</i>. Routledge.</li>
       <li>Quenk, N. L. (2002). <i>Was That Really Me? How Everyday Stress Brings Out Our Hidden Personality</i>. Davies-Black.</li>
+      <li>Gulenko, V. DCNH subtypes. สรุปโดยแหล่งชุมชน: https://sites.google.com/view/mbti-dystopia/socionics/subtypes</li>
       <li>Berens, L. V. (2008). <i>Understanding Yourself and Others: An Introduction to Interaction Styles 2.0</i>. Radiance House.</li>
       <li>Keirsey, D. (1998). <i>Please Understand Me II: Temperament, Character, Intelligence</i>. Prometheus Nemesis.</li>
       <li>The Myers &amp; Briggs Foundation. Best-Fit Type. https://www.myersbriggs.org</li></ol>
