@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบประเมินบุคลิกภาพ 16 ไทป์ (ต้นแบบ)</title>
+<meta name="claude:search" content="แบบประเมินบุคลิกภาพ 16 ไทป์ตามทฤษฎีของ Jung ฉบับต้นแบบ ผู้ทำตอบคำถามทีละข้อประมาณ 30 ข้อ ระบบถามต่อเฉพาะจุดที่ยังก้ำกึ่ง ให้เลือกคำอธิบายที่ตรงที่สุด แล้วสร้างรายงานผลละเอียดทันที ดาวน์โหลดเป็น PDF พร้อมชื่อของผู้ทำได้ ทั้งลำดับฟังก์ชัน จุดแข็ง จุดที่ควรระวัง ตอนเครียด การทำงาน ความสัมพันธ์ อาชีพ และแนวทางเติบโต หน้าตาเป็นการ์ดคำถามสะอาดตาบนพื้นสีอ่อน คล้ายแบบทดสอบบุคลิกภาพออนไลน์หรือ personality quiz">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap">
+<style>
+/* VOICE warm, calm, unhurried — a quiet conversation about yourself
+   IDEA a deck of question cards dealt one at a time, ending in a profile card
+   PICTURE the single large question card with its two answer choices; the result card with the four-letter type
+   COLOUR soft paper ground, deep ink, one teal accent; night = same on deep slate
+   TYPE Sarabun throughout · LAYOUT one centred column, card fills the phone width */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#151a1f);--card:light-dark(#ffffff,#1f262d);--ink:light-dark(#1d232b,#e8ebef);
+--muted:light-dark(#646b75,#a3abb6);--accent:light-dark(#1f6f78,#6cc3cc);--accent-ink:light-dark(#ffffff,#0f1e21);--soft:light-dark(#e6f0f1,#22343a);--line:light-dark(#dcd8d1,#33404a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Sarabun',system-ui,sans-serif;overflow-x:clip}
+main{max-width:680px;margin:0 auto;padding:clamp(16px,4vw,40px) 16px 48px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px;min-height:44px}
+.top .label{font-size:14px;color:var(--muted);white-space:nowrap}
+.progress{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--accent);transition:width .3s}
+.card{background:var(--card);border-radius:18px;padding:clamp(20px,5vw,36px);box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 28px rgba(0,0,0,.06)}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.1;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(22px,4.6vw,28px);line-height:1.25;margin:0 0 18px;text-wrap:balance}
+h3{font-size:18px;margin:22px 0 8px}
+p{margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:14px}
+.sec{font-size:14px;color:var(--accent);font-weight:600;margin-bottom:6px}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:2px solid transparent;border-radius:12px;padding:14px 16px;min-height:44px;cursor:pointer}
+.opt:hover{border-color:var(--line)}.opt.sel{border-color:var(--accent);background:var(--soft)}
+.opt:focus-visible,.btn:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt small{display:block;color:var(--muted);font-size:13px}
+.row{display:flex;gap:10px;justify-content:space-between;margin-top:20px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;border-radius:12px;padding:12px 22px;min-height:44px;cursor:pointer;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}.btn:disabled{opacity:.4;cursor:default}
+textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:76px;resize:vertical;margin-bottom:12px}
+.type{font-size:clamp(56px,16vw,88px);font-weight:700;letter-spacing:3px;color:var(--accent);line-height:1}
+.stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.stack div{background:var(--soft);border-radius:10px;padding:10px;text-align:center}
+.stack b{display:block;font-size:20px}.stack span{font-size:12px;color:var(--muted)}
+.dim{display:grid;grid-template-columns:2.2em minmax(0,1fr) 2.2em;gap:8px;align-items:center;margin:8px 0;font-weight:600}
+.dim .bar{height:10px;background:var(--line);border-radius:5px;position:relative;overflow:hidden}
+.dim .bar span{position:absolute;top:0;bottom:0;background:var(--accent)}
+.dim .r{text-align:right}
+.alt{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+.toast{margin-top:8px;font-size:14px;color:var(--accent);min-height:1.4em}
+.tname{font-size:22px;font-weight:700;margin:8px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px}
+.navrow{display:flex;gap:8px;overflow-x:auto;padding:12px 0 6px;margin:6px 0 4px;border-top:1px solid var(--line)}
+.pill{flex:none;font:inherit;font-size:14px;color:var(--accent);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.pill:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.list{margin:0 0 12px;padding-left:1.3em}.list li{margin:4px 0}
+.fnrow{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.fnrow p{margin:2px 0 0}
+.fncode{background:var(--soft);border-radius:12px;text-align:center;font-size:22px;font-weight:700;color:var(--accent);padding:10px 0;align-self:start}
+.fncode span{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.dimnote{margin:-4px 0 8px}
+.callout{background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+.btn.sm{padding:6px 14px;min-height:40px;font-size:14px}
+.alt{align-items:center}.alt p{margin:2px 0 0}
+details.dev{margin-top:18px;font-size:15px}details.dev summary{cursor:pointer;color:var(--muted);min-height:44px;display:flex;align-items:center}
+h3[id]{scroll-margin-top:16px}
+.pdfbox{background:var(--soft);border-radius:14px;padding:16px;margin:8px 0 4px}
+.pdfbox label{display:block;font-weight:600;margin-bottom:6px}
+.pdfbox input{width:100%;font:16px/1.4 inherit;font-family:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:44px;margin-bottom:10px}
+.pdfbox input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* off-screen source for the PDF: fixed light colours whatever the theme */
+.pdf-src{position:fixed;left:-10000px;top:0;width:760px;background:#fff;color:#1d232b;font:15px/1.6 'Sarabun',sans-serif}
+.pdf-src section{padding:0 8px 14px}
+.pdf-src h3{font-size:18px;color:#1f6f78;margin:6px 0 6px;border-bottom:1px solid #dcd8d1;padding-bottom:4px}
+.pdf-src p{margin:0 0 8px}.pdf-src ul,.pdf-src ol{margin:0;padding-left:1.3em}.pdf-src small{color:#646b75}
+.pd-head{background:#e6f0f1;border-radius:14px;padding:22px 24px 16px}
+.pd-kicker{font-size:14px;color:#1f6f78;font-weight:600}.pd-name{font-size:30px;font-weight:700;line-height:1.2;margin-top:4px}
+.pd-date{font-size:13px;color:#646b75;margin-bottom:10px}
+.pd-type{font-size:64px;font-weight:700;letter-spacing:3px;color:#1f6f78;line-height:1}.pd-tname{font-size:20px;font-weight:700;margin:4px 0 6px}
+.pd-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pd-chips span{background:#fff;border:1px solid #cfe0e2;border-radius:999px;padding:3px 10px;font-size:13px}
+.pd-fn{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:6px 0;border-bottom:1px solid #eee}
+.pd-code{background:#e6f0f1;border-radius:10px;text-align:center;font-size:20px;font-weight:700;color:#1f6f78;padding:8px 0;align-self:start}
+.pd-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pd-dim{display:grid;grid-template-columns:20px 1fr 20px 130px;gap:8px;align-items:center;margin:6px 0}
+.pd-bar{height:9px;background:#dcd8d1;border-radius:5px;position:relative;overflow:hidden}.pd-bar span{position:absolute;top:0;bottom:0;background:#1f6f78}
+.pd-dim em{font-style:normal;font-size:13px;color:#646b75}
+.pd-foot{font-size:11.5px;color:#646b75;border-top:1px solid #dcd8d1;padding-top:8px;line-height:1.5}
+@media(max-width:480px){.stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.progress span{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top" id="top" hidden><div class="progress"><span id="bar" style="width:0"></span></div><span class="label" id="count"></span></div>
+  <div class="card" id="view"><p>กำลังโหลดแบบประเมิน…</p></div>
+</main>
+<script src="engine.js"></script>
+<script src="report.js"></script>
+<script src="pdf.js"></script>
+<script>
+{
+const E = window.Engine;
+const KEY = 'type16-proto-v21';
+const view = document.getElementById('view'), topEl = document.getElementById('top'), bar = document.getElementById('bar'), count = document.getElementById('count');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const C_LABEL = 'พอๆ กัน / แล้วแต่สถานการณ์';
+
+// Screening steps, in the order the project owner took them
+const SCREEN = [
+  ...E.DIM.map((it, i) => ({ kind: 'ab', id: it.id, sec: ['พลังงาน', 'การรับข้อมูล', 'การตัดสินใจ', 'การใช้ชีวิต'][Math.floor(i / 5)], q: it.q, A: it.A, B: it.B })),
+  { kind: 'four', ...E.FN4[0], sec: 'วิธีคิด' },
+  { kind: 'ab', id: 'f2', sec: 'วิธีคิด', q: 'ข้อไหนตรงกับคุณกว่า', A: E.FN2[0].A[1], B: E.FN2[0].B[1] },
+  { kind: 'ab', id: 'f3', sec: 'วิธีคิด', q: 'ข้อไหนตรงกับคุณกว่า', A: E.FN2[1].A[1], B: E.FN2[1].B[1] },
+  { kind: 'four', ...E.FN4[1], sec: 'วิธีคิด' },
+  { kind: 'ab', id: 'f5', sec: 'วิธีคิด', q: 'ข้อไหนตรงกับคุณกว่า', A: E.FN2[2].A[1], B: E.FN2[2].B[1] },
+  { kind: 'ab', id: 'f6', sec: 'วิธีคิด', q: 'ข้อไหนตรงกับคุณกว่า', A: E.FN2[3].A[1], B: E.FN2[3].B[1] },
+  { kind: 'four', ...E.STYLE, sec: 'สไตล์และแรงขับ' },
+  { kind: 'four', ...E.TEMP, sec: 'สไตล์และแรงขับ' },
+  { kind: 'multi', ...E.GRIP, sec: 'ตอนเครียดสุดขีด', hint: 'นึกถึงช่วงที่แย่ที่สุดจริงๆ ไม่ใช่แค่เหนื่อยธรรมดา' },
+  { kind: 'open', id: 'open', sec: 'ข้อเขียน (ไม่บังคับ)' },
+];
+
+let S = load() || fresh();
+function fresh() { return { stage: 'intro', i: 0, ans: {}, extra: {}, open: {}, fu: null, chosen: null }; }
+function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+function steps() { return S.stage === 'follow' ? S.fu.items : SCREEN; }
+function setProgress() {
+  const total = SCREEN.length + (S.fu ? S.fu.items.length : 8) + 1;
+  let done = 0;
+  if (S.stage === 'screen') done = S.i; else if (S.stage === 'follow') done = SCREEN.length + S.i; else if (S.stage === 'bestfit') done = total - 1; else if (S.stage === 'result') done = total;
+  topEl.hidden = S.stage === 'intro' || S.stage === 'result';
+  bar.style.width = Math.round(done / total * 100) + '%';
+  count.textContent = S.stage === 'follow' ? 'ถามต่อ ' + (S.i + 1) + '/' + S.fu.items.length : S.stage === 'screen' ? (S.i + 1) + '/' + SCREEN.length : '';
+}
+
+function render() {
+  setProgress(); save();
+  if (S.stage === 'intro') return intro();
+  if (S.stage === 'bestfit') return bestfit();
+  if (S.stage === 'result') return resultView();
+  const st = steps()[S.i];
+  if (S.stage === 'follow') return abView({ ...st, sec: 'ถามต่อเฉพาะจุด' }, S.extra);
+  if (st.kind === 'ab') return abView(st, S.ans);
+  if (st.kind === 'four') return fourView(st);
+  if (st.kind === 'multi') return multiView(st);
+  if (st.kind === 'open') return openView();
+}
+
+function intro() {
+  const resume = S.i > 0;
+  view.innerHTML = `<div class="sec">ฉบับต้นแบบ · ใช้เวลาประมาณ 10–15 นาที</div>
+  <h1>รู้จักตัวเองผ่าน 16 ไทป์บุคลิกภาพ</h1>
+  <p>ตอบคำถามประมาณ 30 ข้อ ระบบจะถามต่อเฉพาะจุดที่ยังก้ำกึ่ง แล้วให้คุณเลือกคำอธิบายที่ตรงกับตัวเองที่สุด ผลที่ได้คือไทป์ ลำดับฟังก์ชันการรู้คิด และแนวโน้มแต่ละมิติ</p>
+  <h3>ก่อนเริ่ม</h3>
+  <ul class="small muted">
+    <li>ตอบตามตัวตนตอนสบายใจที่สุด ไม่ใช่ตัวที่อยากเป็น หรือตัวตอนทำงาน</li>
+    <li>คำตอบเก็บไว้ในเบราว์เซอร์ของคุณเท่านั้น ไม่ถูกส่งไปที่ไหน</li>
+    <li>แบบประเมินนี้อิงทฤษฎีไทปของ Jung เขียนคำถามขึ้นใหม่ทั้งหมด ไม่ใช่แบบทดสอบ MBTI® อย่างเป็นทางการ และไม่เกี่ยวข้องกับเจ้าของเครื่องหมายการค้านั้น ไม่ใช่การวินิจฉัยทางการแพทย์หรือจิตวิทยา</li>
+  </ul>
+  <div class="row"><button class="btn" id="go">${resume ? 'ทำต่อจากข้อที่ค้างไว้' : 'เริ่มทำแบบประเมิน'}</button>${resume ? '<button class="btn ghost" id="reset">เริ่มใหม่</button>' : ''}</div>`;
+  view.querySelector('#go').onclick = () => { S.stage = 'screen'; render(); };
+  const r = view.querySelector('#reset'); if (r) r.onclick = () => { S = fresh(); render(); };
+}
+
+function nav(canNext, onNext) {
+  return `<div class="row"><button class="btn ghost" id="back">ย้อนกลับ</button>${onNext ? `<button class="btn" id="next" ${canNext ? '' : 'disabled'}>ถัดไป</button>` : ''}</div>`;
+}
+function bindBack() { view.querySelector('#back').onclick = back; }
+function back() {
+  if (S.i > 0) S.i--; else if (S.stage === 'follow') { S.stage = 'screen'; S.i = SCREEN.length - 1; } else S.stage = 'intro';
+  render();
+}
+function advance() {
+  S.i++;
+  if (S.stage === 'screen' && S.i >= SCREEN.length) { S.fu = E.followUp(S.ans); S.stage = 'follow'; S.i = 0; }
+  else if (S.stage === 'follow' && S.i >= S.fu.items.length) { S.stage = 'bestfit'; S.i = 0; }
+  render(); window.scrollTo(0, 0);
+}
+
+function abView(st, store) {
+  const cur = store[st.id];
+  view.innerHTML = `<div class="sec">${esc(st.sec)}</div><h2>${esc(st.q)}</h2><div class="opts">
+    ${[['A', st.A], ['B', st.B], ['C', C_LABEL]].map(([k, t]) => `<button class="opt ${cur === k ? 'sel' : ''}" data-k="${k}">${esc(t)}</button>`).join('')}
+  </div>${nav(false, false)}`;
+  view.querySelectorAll('.opt').forEach(b => b.onclick = () => { store[st.id] = b.dataset.k; advance(); });
+  bindBack();
+}
+function fourView(st) {
+  const cur = S.ans[st.id];
+  view.innerHTML = `<div class="sec">${esc(st.sec)}</div><h2>${esc(st.q)}</h2><div class="opts">
+    ${st.opts.map(o => `<button class="opt ${cur === o[0] ? 'sel' : ''}" data-k="${o[0]}">${esc(o[1])}</button>`).join('')}
+  </div>${nav(false, false)}`;
+  view.querySelectorAll('.opt').forEach(b => b.onclick = () => { S.ans[st.id] = b.dataset.k; advance(); });
+  bindBack();
+}
+function multiView(st) {
+  const cur = S.ans.grip || [];
+  view.innerHTML = `<div class="sec">${esc(st.sec)}</div><h2>${esc(st.q)}</h2><p class="small muted">${esc(st.hint)}</p><div class="opts">
+    ${st.opts.map((o, i) => `<button class="opt ${cur.includes(o[0]) ? 'sel' : ''}" data-k="${o[0]}" aria-pressed="${cur.includes(o[0])}">${esc(o[1])}</button>`).join('')}
+  </div>${nav(cur.length > 0, true)}`;
+  view.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const k = b.dataset.k, g = S.ans.grip || [];
+    S.ans.grip = g.includes(k) ? g.filter(x => x !== k) : (g.length >= 2 ? [g[1], k] : [...g, k]);
+    render();
+  });
+  view.querySelector('#next').onclick = advance; bindBack();
+}
+function openView() {
+  view.innerHTML = `<div class="sec">ข้อเขียน (ไม่บังคับ)</div><h2>เล่าเพิ่มอีกนิด เพื่อให้รายงานเป็นของคุณมากขึ้น</h2>
+    ${E.OPEN.map(o => `<label class="small" for="${o.id}">${esc(o.q)}</label><textarea id="${o.id}">${esc(S.open[o.id] || '')}</textarea>`).join('')}
+    ${nav(true, true)}`;
+  E.OPEN.forEach(o => view.querySelector('#' + o.id).oninput = e => { S.open[o.id] = e.target.value; save(); });
+  view.querySelector('#next').onclick = advance; bindBack();
+}
+
+function bestfit() {
+  const r = E.result(S.ans, S.extra), top = r.top3;
+  view.innerHTML = `<div class="sec">ขั้นสุดท้าย · ยืนยันผล</div><h2>อ่านแล้ว ข้อไหน "นี่แหละเรา" ที่สุด</h2>
+    <p class="small muted">เรียงแบบสุ่ม ไม่ได้เรียงตามคะแนน เลือกจากความรู้สึกตอนอ่าน</p>
+    <div class="opts">${shuffle(top.slice()).map(t => `<button class="opt ${S.chosen === t ? 'sel' : ''}" data-t="${t}">${esc(E.DESC[t])}</button>`).join('')}
+    <button class="opt ${S.chosen === 'none' ? 'sel' : ''}" data-t="none">ไม่ตรงสักข้อ</button></div>${nav(false, false)}`;
+  view.querySelectorAll('.opt').forEach(b => b.onclick = () => { S.chosen = b.dataset.t; S.auto = top[0]; S.peek = null; S.stage = 'result'; render(); window.scrollTo(0, 0); });
+  bindBack();
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function resultView() {
+  const r = E.result(S.ans, S.extra);
+  const mine = S.chosen && S.chosen !== 'none' ? S.chosen : r.top3[0];
+  const t = S.peek || mine, R = window.Report, T = R.TYPES[t], st = E.TYPES[t];
+  const style = R.styleOf(t), temp = R.TEMPS[R.tempOf(t)], grip = R.GRIP[st[3]];
+  const clarity = r.gap >= 0.08 ? 'ชัด' : r.gap >= 0.03 ? 'ค่อนข้างชัด' : 'ก้ำกึ่งกับไทป์ใกล้เคียง';
+  const lvl = n => n >= 5 ? 'ชัดมาก' : n >= 3 ? 'ชัด' : n >= 1 ? 'เล็กน้อย' : 'ก้ำกึ่ง';
+  const dimRow = (k, a, b) => { const v = r.dims[k], w = Math.abs(v) / 5 * 50, side = v > 0 ? a : v < 0 ? b : a + '/' + b;
+    return `<div class="dim"><span>${a}</span><div class="bar"><span style="${v >= 0 ? 'right:50%' : 'left:50%'};width:${w}%"></span></div><span class="r">${b}</span></div>
+      <p class="small muted dimnote">${side} · ${lvl(Math.abs(v))}${Math.abs(v) <= 1 ? ' — มิตินี้ยังก้ำกึ่ง ลองอ่านไทป์ที่ต่างกันแค่ตัวอักษรนี้ประกอบ' : ''}</p>`; };
+  const diff = o => { const ls = [0, 1, 2, 3].filter(i => o[i] !== t[i]).map(i => t[i] + '→' + o[i]).join(', ');
+    const [d1, a1] = E.TYPES[t], [d2, a2] = E.TYPES[o];
+    return `ตัวอักษรต่างกัน: ${ls} · ฟังก์ชันหลัก/เสริม ${d1}-${a1} เทียบกับ ${d2}-${a2}`; };
+  const alts = r.ranked.map(x => x.type).filter(x => x !== t).slice(0, 3);
+  const secs = [['ov', 'ภาพรวม'], ['fn', 'ฟังก์ชัน'], ['sw', 'จุดแข็ง/จุดระวัง'], ['gr', 'ตอนเครียด'], ['wk', 'การทำงาน'], ['rl', 'ความสัมพันธ์'], ['cr', 'อาชีพ'], ['gw', 'การเติบโต'], ['dm', 'มิติ'], ['al', 'ไทป์ใกล้เคียง']];
+  view.innerHTML = `${S.peek ? `<div class="callout">คุณกำลังอ่านรายงานของ <b>${t}</b> เพื่อเปรียบเทียบ ผลของคุณคือ <b>${mine}</b> <button class="btn ghost sm" id="back-mine">กลับไปผลของฉัน</button></div>` : ''}
+    <div class="sec">${S.peek ? 'รายงานไทป์' : 'รายงานผลของคุณ'}</div><div class="type">${t}</div>
+    <p class="tname">${esc(T.name)}</p>
+    <p>${esc(E.DESC[t])}</p>
+    <div class="chips"><span class="chip">${esc(temp.name)}</span><span class="chip">${esc(style.name)}</span>${S.peek ? '' : `<span class="chip">ความชัดของผล: ${clarity}</span>`}</div>
+    ${!S.peek && S.chosen === 'none' ? '<p class="small muted">คุณบอกว่าคำอธิบายไม่ตรงสักข้อ ผลนี้จึงมาจากคะแนนอย่างเดียว ลองอ่านไทป์ใกล้เคียงท้ายรายงานประกอบ</p>' : ''}
+    <nav class="navrow" aria-label="ส่วนของรายงาน">${secs.map(([id, n]) => `<button class="pill" data-go="${id}">${n}</button>`).join('')}</nav>
+
+    <h3 id="s-ov">ภาพรวม</h3><p>${esc(T.core)}</p>
+    <p class="small muted">${esc(temp.name)}: ${esc(temp.note)} · ${esc(style.name)}: ${esc(style.note)}</p>
+
+    <h3 id="s-fn">ลำดับฟังก์ชันการรู้คิด</h3>
+    <p class="small muted">ทุกคนใช้ทั้ง 8 ฟังก์ชัน แต่แต่ละไทป์มี 4 ตัวหลักที่เรียงลำดับความถนัดไว้แบบนี้</p>
+    ${st.map((f, i) => `<div class="fnrow"><div class="fncode">${f}<span>${i + 1}</span></div><div><b>${R.ROLE[i].name} · ${esc(E.FNAME[f])}</b><p class="small">${esc(R.FN[f].what)}</p><p class="small muted">${esc(R.ROLE[i].note)}</p></div></div>`).join('')}
+
+    <h3 id="s-sw">จุดแข็ง</h3><ul class="list">${T.str.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <h3>จุดที่ควรระวัง</h3><ul class="list">${T.blind.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+
+    <h3 id="s-gr">เมื่อเครียดจัด (ฟังก์ชัน ${st[3]} เข้าควบคุม)</h3>
+    <p>${esc(grip.looks)}</p><p><b>ทางกลับสู่สมดุล:</b> ${esc(grip.back)}</p>
+    <p class="small muted">อาการเหล่านี้เป็นเรื่องปกติเมื่อเหนื่อยล้าสะสม ถ้าความเครียดหนักหรือนานจนกระทบชีวิต ควรคุยกับผู้เชี่ยวชาญด้านสุขภาพจิต</p>
+
+    <h3 id="s-wk">การทำงาน</h3><p>${esc(T.work)}</p>
+    <h3 id="s-rl">ความสัมพันธ์และการสื่อสาร</h3><p>${esc(T.rel)}</p>
+    <h3 id="s-cr">งานที่คนไทป์นี้มักสนใจ</h3>
+    <div class="chips">${T.careers.map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>
+    <p class="small muted">เป็นแนวโน้มทางสถิติ ไม่ใช่ข้อจำกัด คนทุกไทป์ทำงานได้ทุกอาชีพ ความสนใจและทักษะสำคัญกว่าไทป์</p>
+    <h3 id="s-gw">แนวทางเติบโต</h3><ol class="list">${T.grow.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+
+    <h3 id="s-dm">แนวโน้มแต่ละมิติ (จากคำตอบของคุณ)</h3>
+    ${dimRow('EI', 'E', 'I')}${dimRow('SN', 'S', 'N')}${dimRow('TF', 'T', 'F')}${dimRow('JP', 'J', 'P')}
+    <p class="small muted">แถบยิ่งยาว แนวโน้มยิ่งชัด ไทป์สุดท้ายดูจากลำดับฟังก์ชันประกอบด้วย จึงอาจไม่ตรงกับตัวอักษรทุกตัว</p>
+
+    <h3 id="s-al">ไทป์ใกล้เคียง</h3>
+    ${alts.map(o => `<div class="alt"><div><b>${o}</b> · ${esc(R.TYPES[o].name)}<p class="small muted">${diff(o)}</p></div><button class="btn ghost sm" data-peek="${o}">อ่าน</button></div>`).join('')}
+    ${S.peek ? '' : `<p class="small muted" style="margin-top:10px">${S.chosen === r.top3[0] ? 'ไทป์ที่คุณเลือกตรงกับไทป์ที่ได้คะแนนสูงสุด' : 'ไทป์ที่คุณเลือกต่างจากไทป์ที่ได้คะแนนสูงสุด ซึ่งเกิดได้ ผลสุดท้ายยึดตามที่คุณเลือก เพราะคุณรู้จักตัวเองดีที่สุด'}</p>`}
+
+    <h3>เก็บผลไว้</h3>
+    ${S.peek ? '' : `<div class="pdfbox" id="pdfbox"><label for="pname">ชื่อที่จะแสดงบนรายงาน PDF</label>
+      <input id="pname" maxlength="60" autocomplete="name" placeholder="เช่น สมชาย ใจดี" value="${esc(S.name || '')}">
+      <button class="btn" id="pdf">ดาวน์โหลดรายงาน PDF</button>
+      <p class="small muted" id="pdfnote" style="margin:8px 0 0">ชื่อนี้ใช้แค่บนไฟล์ของคุณ ไม่ถูกส่งไปที่ไหน</p></div>`}
+    <div class="row" style="justify-content:flex-start"><button class="btn ghost" id="copysum">คัดลอกสรุปผล</button><button class="btn ghost" id="again">ทำใหม่</button></div>
+    <div class="toast" id="toast" role="status"></div>
+    <details class="dev"><summary>ส่งผลให้ผู้พัฒนา (ถ้าได้ลิงก์มาจากผู้พัฒนา)</summary>
+      <p class="small">ข้อมูลที่คัดลอกมีแค่คำตอบและผล ไม่มีชื่อ</p><button class="btn ghost" id="copy">คัดลอกข้อมูลสำหรับผู้พัฒนา</button></details>
+    <p class="note">ต้นแบบเวอร์ชัน ${esc(E.version)} · อิงทฤษฎีไทปของ Jung, ลำดับฟังก์ชัน (Beebe), In the Grip (Quenk), Interaction Styles (Berens) และ Temperament (Keirsey) · ใช้เพื่อเข้าใจตัวเอง ไม่ใช่การวินิจฉัยทางจิตวิทยา และไม่ใช่แบบทดสอบ MBTI® อย่างเป็นทางการ</p>`;
+
+  const toast = view.querySelector('#toast');
+  const copyText = async text => {
+    try { await navigator.clipboard.writeText(text); toast.textContent = 'คัดลอกแล้ว'; }
+    catch (e) { toast.innerHTML = 'คัดลอกอัตโนมัติไม่ได้ ให้กดค้างที่ข้อความด้านล่างแล้วคัดลอกเอง<textarea readonly style="margin-top:8px">' + esc(text) + '</textarea>'; }
+  };
+  view.querySelectorAll('[data-go]').forEach(b => b.onclick = () => view.querySelector('#s-' + b.dataset.go).scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  view.querySelectorAll('[data-peek]').forEach(b => b.onclick = () => { S.peek = b.dataset.peek; save(); render(); window.scrollTo(0, 0); });
+  const bm = view.querySelector('#back-mine'); if (bm) bm.onclick = () => { S.peek = null; save(); render(); window.scrollTo(0, 0); };
+  view.querySelector('#again').onclick = () => { S = fresh(); save(); render(); };
+  view.querySelector('#copysum').onclick = () => { const M = R.TYPES[mine], ms = E.TYPES[mine];
+    copyText(`ผลแบบประเมินบุคลิกภาพ 16 ไทป์ของฉัน: ${mine} (${M.name})\n${E.DESC[mine]}\nลำดับฟังก์ชัน: ${ms.join(' - ')}\nจุดแข็ง: ${M.str.join(' / ')}\nสิ่งที่กำลังพัฒนา: ${M.grow[0]}`); };
+  const pb = view.querySelector('#pdf');
+  if (pb) {
+    const note = view.querySelector('#pdfnote'), inp = view.querySelector('#pname');
+    inp.oninput = () => { S.name = inp.value; save(); };
+    let dl = null; const inClaude = () => !!(window.claude && window.claude.use);
+    inClaude() && window.claude.use('downloads').then(d => { dl = d; if (!d) { pb.hidden = true; note.textContent = 'มุมมองนี้ดาวน์โหลดไฟล์ไม่ได้ ลองเปิดลิงก์ในเบราว์เซอร์ (Safari หรือ Chrome) แล้วทำใหม่'; } }).catch(() => {});
+    pb.onclick = async () => {
+      const name = inp.value.trim().replace(/\s+/g, ' ');
+      if (!name) { note.textContent = 'กรอกชื่อก่อนนะ'; inp.focus(); return; }
+      pb.disabled = true;
+      try {
+        const blob = await window.ReportPDF.build({ name, type: mine, r, E, R }, (i, n) => { note.textContent = `กำลังสร้างรายงาน… ${i}/${n}`; });
+        const safe = name.replace(/[\\/:*?"<>|]/g, '').slice(0, 60), fname = `รายงานบุคลิกภาพ-${mine}-${safe}.pdf`;
+        if (!inClaude()) { // ordinary website: plain browser download
+          const url = URL.createObjectURL(blob), a = document.createElement('a');
+          a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
+          note.textContent = 'ดาวน์โหลดแล้ว ดูไฟล์ได้ในแอป "ไฟล์" หรือโฟลเดอร์ดาวน์โหลด'; return;
+        }
+        const d = dl || await window.claude.use('downloads');
+        if (!d) throw { code: 'unavailable' };
+        note.textContent = 'กดยืนยันเพื่อบันทึกไฟล์';
+        await d.save({ filename: fname, data: blob });
+        note.textContent = 'บันทึกรายงานแล้ว';
+      } catch (e) {
+        const c = e && e.code;
+        note.textContent = c === 'declined' ? 'ยกเลิกการบันทึกแล้ว กดดาวน์โหลดใหม่ได้'
+          : c === 'rate_limited' ? 'มีหน้าต่างยืนยันค้างอยู่ รอสักครู่แล้วลองใหม่'
+          : c === 'host_unavailable' || c === 'unavailable' ? 'แอปนี้บันทึกไฟล์ไม่ได้ ลองเปิดลิงก์ในเบราว์เซอร์หรือคอมพิวเตอร์'
+          : 'สร้าง PDF ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่';
+      } finally { pb.disabled = false; }
+    };
+  }
+  view.querySelector('#copy').onclick = () => copyText(JSON.stringify({ v: E.version, auto: r.top3[0], top3: r.top3, chosen: S.chosen, dims: r.dims, ans: S.ans, extra: S.extra, open: S.open }));
+}
+
+render();
+}
+</script>
+</body>
+</html>
