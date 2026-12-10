@@ -67,27 +67,39 @@ select{width:100%;font:16px/1.5 inherit;font-family:inherit;color:inherit;backgr
 .alt{align-items:center}.alt p{margin:2px 0 0}
 details.dev{margin-top:18px;font-size:15px}details.dev summary{cursor:pointer;color:var(--muted);min-height:44px;display:flex;align-items:center}
 h3[id]{scroll-margin-top:16px}
+.bfrow{display:grid;grid-template-columns:minmax(0,1fr) 34%;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.bfrow .hb{height:9px;background:var(--line);border-radius:5px;overflow:hidden}.bfrow .hb span{display:block;height:100%;background:var(--accent)}
+.bfrow p{grid-column:1/-1;margin:0}.bfrow b small{font-weight:400;color:var(--muted)}
+.likert .opt b{display:inline-block;min-width:1.4em;color:var(--accent)}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}.cmp td,.cmp th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 .pdfbox{background:var(--soft);border-radius:14px;padding:16px;margin:8px 0 4px}
 .pdfbox label{display:block;font-weight:600;margin-bottom:6px}
 .pdfbox input{width:100%;font:16px/1.4 inherit;font-family:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:44px;margin-bottom:10px}
 .pdfbox input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 /* off-screen source for the PDF: fixed light colours whatever the theme */
-.pdf-src{position:fixed;left:-10000px;top:0;width:760px;background:#fff;color:#1d232b;font:15px/1.6 'Sarabun',sans-serif}
-.pdf-src section{padding:0 8px 14px}
-.pdf-src h3{font-size:18px;color:#1f6f78;margin:6px 0 6px;border-bottom:1px solid #dcd8d1;padding-bottom:4px}
-.pdf-src p{margin:0 0 8px}.pdf-src ul,.pdf-src ol{margin:0;padding-left:1.3em}.pdf-src small{color:#646b75}
-.pd-head{background:#e6f0f1;border-radius:14px;padding:22px 24px 16px}
-.pd-kicker{font-size:14px;color:#1f6f78;font-weight:600}.pd-name{font-size:30px;font-weight:700;line-height:1.2;margin-top:4px}
-.pd-date{font-size:13px;color:#646b75;margin-bottom:10px}
-.pd-type{font-size:64px;font-weight:700;letter-spacing:3px;color:#1f6f78;line-height:1}.pd-tname{font-size:20px;font-weight:700;margin:4px 0 6px}
-.pd-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pd-chips span{background:#fff;border:1px solid #cfe0e2;border-radius:999px;padding:3px 10px;font-size:13px}
-.pd-fn{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:6px 0;border-bottom:1px solid #eee}
-.pd-code{background:#e6f0f1;border-radius:10px;text-align:center;font-size:20px;font-weight:700;color:#1f6f78;padding:8px 0;align-self:start}
-.pd-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.pd-dim{display:grid;grid-template-columns:20px 1fr 20px 130px;gap:8px;align-items:center;margin:6px 0}
-.pd-bar{height:9px;background:#dcd8d1;border-radius:5px;position:relative;overflow:hidden}.pd-bar span{position:absolute;top:0;bottom:0;background:#1f6f78}
-.pd-dim em{font-style:normal;font-size:13px;color:#646b75}
-.pd-foot{font-size:11.5px;color:#646b75;border-top:1px solid #dcd8d1;padding-top:8px;line-height:1.5}
+.pdf-src{position:fixed;left:-10000px;top:0;width:760px;background:#fff;color:#1d232b;font:14.5px/1.6 'Sarabun',sans-serif}
+.pdf-src section{padding:0 6px 12px}
+.pdf-src h2{font-size:19px;color:#1f6f78;margin:8px 0 8px;padding-bottom:5px;border-bottom:2px solid #1f6f78}
+.pdf-src h3{font-size:16px;margin:10px 0 6px}
+.pdf-src p{margin:0 0 8px}.pdf-src ul,.pdf-src ol{margin:0 0 6px;padding-left:1.3em}.pdf-src li{margin-bottom:3px}
+.pdf-src table{width:100%;border-collapse:collapse;margin:4px 0 8px;font-size:13.5px}
+.pdf-src th{background:#e6f0f1;color:#1f4e54;text-align:left;font-weight:600;padding:6px 8px}
+.pdf-src td{border-bottom:1px solid #e4e1dc;padding:6px 8px;vertical-align:top}
+.pdf-src .c{text-align:center}.pdf-src .r{text-align:right}
+.pd-muted{color:#69707a;font-size:13px}
+.pd-top{display:flex;justify-content:space-between;font-size:12.5px;color:#1f6f78;font-weight:600;letter-spacing:.3px}
+.pd-name{font-size:30px;font-weight:700;line-height:1.25;margin:2px 0 12px}
+.pd-card{display:grid;grid-template-columns:190px 1fr;gap:18px;background:#e6f0f1;border-radius:14px;padding:18px 20px}
+.pd-type{font-size:58px;font-weight:700;letter-spacing:2px;color:#1f6f78;line-height:1}.pd-fns{font-size:15px;font-weight:600;margin-top:6px}.pd-small{font-size:12.5px;color:#4e5660}
+.pd-tname{font-size:20px;font-weight:700;margin-bottom:4px}
+.pd-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.pd-chips span{background:#fff;border:1px solid #cfe0e2;border-radius:999px;padding:2px 9px;font-size:12px}
+.pd-hb{height:10px;background:#e4e1dc;border-radius:5px;overflow:hidden;margin-top:5px}.pd-hb span{display:block;height:100%;background:#1f6f78}
+.pd-mid{display:grid;grid-template-columns:14px 1fr 14px;gap:6px;align-items:center}
+.pd-cb{height:9px;background:#e4e1dc;border-radius:5px;position:relative;overflow:hidden}.pd-cb span{position:absolute;top:0;bottom:0;background:#1f6f78}
+.pd-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pd-box{border:1px solid #dcd8d1;border-radius:12px;padding:10px 14px}.pd-box h3{margin-top:0;color:#1f6f78}
+.pd-note{background:#f4f1ec;border-left:4px solid #1f6f78;border-radius:8px;padding:10px 14px;margin-bottom:8px}
+.pd-refs{font-size:12px;line-height:1.5}.pd-refs li{margin-bottom:4px}
+.pd-foot{font-size:11.5px;color:#69707a;border-top:1px solid #dcd8d1;padding-top:8px;margin-top:10px;line-height:1.5}
 @media(max-width:480px){.stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.progress span{transition:none}}
 </style>
@@ -99,10 +111,11 @@ h3[id]{scroll-margin-top:16px}
 </main>
 <script src="engine.js"></script>
 <script src="report.js"></script>
+<script src="bigfive.js"></script>
 <script src="pdf.js"></script>
 <script>
 {
-const E = window.Engine;
+const E = window.Engine, B = window.BigFive;
 const KEY = 'type16-proto-v21'; // same key: older saved progress gets an order on load
 const view = document.getElementById('view'), topEl = document.getElementById('top'), bar = document.getElementById('bar'), count = document.getElementById('count');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -133,11 +146,12 @@ const newOrder = () => [...shuffle(CORE.map(x => x.id)), ...TAIL.map(x => x.id)]
 const SCREEN = () => S.order.map(id => BYID[id]);
 
 let S = load() || fresh();
-function fresh() { return { stage: 'intro', i: 0, ans: {}, extra: {}, open: {}, fu: null, chosen: null, order: newOrder(), prior: '', wish: '' }; }
+function fresh() { return { stage: 'intro', i: 0, ans: {}, extra: {}, open: {}, fu: null, chosen: null, order: newOrder(), prior: '', wish: '', bf: [], bi: 0 }; }
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
     if (s && !(Array.isArray(s.order) && s.order.length === NSTEP && s.order.every(id => BYID[id]))) s.order = [...CORE, ...TAIL].map(x => x.id); // saved before v2.3: keep the order they started with
+    if (s) { s.bf = Array.isArray(s.bf) ? s.bf : []; s.bi = s.bi || 0; }
     return s;
   } catch (e) { return null; }
 }
@@ -147,6 +161,7 @@ function steps() { return S.stage === 'follow' ? S.fu.items : SCREEN(); }
 function setProgress() {
   const total = NSTEP + (S.fu ? S.fu.items.length : 8) + 1;
   let done = 0;
+  if (S.stage === 'bf') { topEl.hidden = false; bar.style.width = Math.round(S.bi / 120 * 100) + '%'; count.textContent = 'ส่วนที่ 2 · ' + (S.bi + 1) + '/120'; return; }
   if (S.stage === 'screen') done = S.i; else if (S.stage === 'follow') done = NSTEP + S.i; else if (S.stage === 'bestfit') done = total - 1; else if (S.stage === 'result') done = total;
   topEl.hidden = S.stage === 'intro' || S.stage === 'result';
   bar.style.width = Math.round(done / total * 100) + '%';
@@ -158,6 +173,7 @@ function render() {
   if (S.stage === 'intro') return intro();
   if (S.stage === 'bestfit') return bestfit();
   if (S.stage === 'result') return resultView();
+  if (S.stage === 'bf') return bfView();
   const st = steps()[S.i];
   if (S.stage === 'follow') return abView({ ...st, sec: 'ถามต่อเฉพาะจุด' }, S.extra);
   if (st.kind === 'ab') return abView(st, S.ans);
@@ -169,9 +185,10 @@ function render() {
 
 function intro() {
   const resume = S.i > 0;
-  view.innerHTML = `<div class="sec">ฉบับต้นแบบ · ใช้เวลาประมาณ 10–15 นาที</div>
+  view.innerHTML = `<div class="sec">ฉบับต้นแบบ · 2 ส่วน</div>
   <h1>รู้จักตัวเองผ่าน 16 ไทป์บุคลิกภาพ</h1>
-  <p>ตอบคำถามประมาณ 30 ข้อ ระบบจะถามต่อเฉพาะจุดที่ยังก้ำกึ่ง แล้วให้คุณเลือกคำอธิบายที่ตรงกับตัวเองที่สุด ผลที่ได้คือไทป์ ลำดับฟังก์ชันการรู้คิด และแนวโน้มแต่ละมิติ</p>
+  <p><b>ส่วนที่ 1 · ไทป์บุคลิกภาพ</b> (ประมาณ 35 ข้อ 7–10 นาที) ได้ไทป์ ลำดับฟังก์ชันการรู้คิด และแนวโน้มแต่ละมิติ ระบบจะถามต่อเฉพาะจุดที่ยังก้ำกึ่ง แล้วให้คุณเลือกคำอธิบายที่ตรงกับตัวเองที่สุด</p>
+  <p><b>ส่วนที่ 2 · Big Five</b> (120 ข้อสั้นๆ 10–15 นาที ทำต่อทีหลังได้) วัดบุคลิกภาพ 5 ด้านหลัก 30 ด้านย่อย ด้วยแบบวัด IPIP-NEO-120 ทำให้รายงาน PDF ละเอียดขึ้นมาก</p>
   <h3>ก่อนเริ่ม</h3>
   <ul class="small muted">
     <li>ตอบตามที่คุณทำจริงในช่วงเดือนที่ผ่านมา ไม่ใช่ตามที่อยากเป็น หรือที่คิดว่าควรเป็น</li>
@@ -247,6 +264,54 @@ function priorView() {
   view.querySelector('#next').onclick = advance; bindBack();
 }
 
+function bfView() {
+  const i = S.bi, it = B.ITEMS[i], cur = S.bf[i];
+  if (!S.bfStart) S.bfStart = Date.now();
+  view.innerHTML = `<div class="sec">ส่วนที่ 2 · Big Five</div>
+    ${i === 0 ? '<p class="small muted">ตอบตามที่คุณเป็นอยู่ทั่วไปในตอนนี้ เทียบกับคนวัยใกล้เคียงกัน ตอบตามความรู้สึกแรก ไม่ต้องคิดนาน ไม่มีคำตอบถูกหรือผิด ปิดแล้วกลับมาทำต่อได้</p>' : ''}
+    <p class="small muted" style="margin-bottom:2px">ข้อความนี้ตรงกับคุณแค่ไหน</p><h2>${esc(it[0])}</h2>
+    <div class="opts likert">${B.SCALE.map(([v, l]) => `<button class="opt ${cur === v ? 'sel' : ''}" data-v="${v}"><b>${v}</b> ${l}</button>`).join('')}</div>
+    <div class="row"><button class="btn ghost" id="back">ย้อนกลับ</button><button class="btn ghost" id="pause">พักไว้ก่อน ดูผลส่วนที่ 1</button></div>`;
+  view.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    S.bf[i] = +b.dataset.v; S.bi++;
+    if (S.bi >= 120) { S.bi = 119; S.bfSecs = Math.round((Date.now() - S.bfStart) / 1000); S.stage = 'result'; S.peek = null; }
+    render(); window.scrollTo(0, 0);
+  });
+  view.querySelector('#back').onclick = () => { if (S.bi > 0) S.bi--; else S.stage = 'result'; render(); };
+  view.querySelector('#pause').onclick = () => { S.stage = 'result'; render(); window.scrollTo(0, 0); };
+}
+
+// Big Five part of the result page. bf = BigFive.score(...) or null when part 2 is not finished.
+function bfSection(bf, type) {
+  const answered = S.bf.filter(Boolean).length;
+  if (!bf) return `<h3 id="s-bf">Big Five (ส่วนที่ 2)</h3>
+    <div class="pdfbox"><p style="margin-top:0"><b>อยากได้รายงานละเอียดกว่านี้?</b> ทำส่วนที่ 2 อีก 120 ข้อสั้นๆ (10–15 นาที) เพื่อวัด 5 ด้านหลักและ 30 ด้านย่อย แล้วรายงาน PDF จะมีหัวข้อ Big Five และการเทียบกับไทป์ของคุณเพิ่มเข้ามา</p>
+    <button class="btn" id="bfgo">${answered ? `ทำส่วนที่ 2 ต่อ (ทำไปแล้ว ${answered}/120)` : 'เริ่มส่วนที่ 2'}</button></div>`;
+  const pct = (v, lo, hi) => Math.round((v - lo) / (hi - lo) * 100);
+  const facetRows = d => [1, 2, 3, 4, 5, 6].map(k => { const f = d + k, v = bf.facets[f];
+    return `<div class="bfrow"><b>${esc(B.FACETS[f][0])} <small>${B.FACETS[f][1]} · ${B.facetLevel(v)} ${v}/20</small></b><div class="hb"><span style="width:${pct(v, 4, 20)}%"></span></div><p class="small muted">${esc(B.facetText(f, v))}</p></div>`; }).join('');
+  const cmp = B.compare(type, bf.domains);
+  const mark = { fit: 'สอดคล้อง', partial: 'อยู่ระดับกลาง', differ: 'ต่างกัน' };
+  return `<h3 id="s-bf">Big Five: 5 ด้านหลัก</h3>
+    <p class="small muted">คะแนนดิบ 24–120 ต่อด้าน ยังไม่มีเกณฑ์เทียบกับคนไทย ระดับในรายงานนี้จึงอ่านจากคะแนนดิบ และไม่มีระดับไหนดีหรือแย่กว่ากัน</p>
+    ${B.ORDER.map(d => { const v = bf.domains[d], D = B.DOMAINS[d];
+      return `<div class="bfrow"><b>${esc(D.th)} <small>${D.en} · ${B.domainLevel(v)} ${v}/120</small></b><div class="hb"><span style="width:${pct(v, 24, 120)}%"></span></div><p class="small">${esc(B.domainText(d, v))}</p></div>`; }).join('')}
+    <h3>จุดเด่นที่ชัดที่สุด</h3>
+    <ul class="list">${B.standouts(bf.facets).map(f => `<li><b>${esc(B.FACETS[f][0])}</b> (${B.facetLevel(bf.facets[f])}): ${esc(B.facetText(f, bf.facets[f]))}</li>`).join('')}</ul>
+    <h3>30 ด้านย่อย</h3>
+    ${B.ORDER.map(d => `<details><summary><b>${esc(B.DOMAINS[d].th)}</b> <span class="small muted">${B.DOMAINS[d].en}</span></summary>${facetRows(d)}</details>`).join('')}
+    <h3>ไทป์ของคุณเทียบกับ Big Five</h3>
+    <table class="cmp"><tr><th>ไทป์</th><th>Big Five</th><th>ผล</th></tr>
+    ${cmp.map(c => `<tr><td><b>${c.letter}</b></td><td>${esc(B.DOMAINS[c.d].th)} ${c.level}</td><td>${mark[c.status]}<br><span class="small muted">${esc(c.note)}</span></td></tr>`).join('')}</table>
+    <p class="small muted">Big Five ไม่มีด้านไหนตรงกับ "ความไวต่ออารมณ์" ในระบบ 16 ไทป์ จึงเป็นข้อมูลที่ไทป์บอกไม่ได้${bfQuality(bf) ? ' · ' + bfQuality(bf) : ''}</p>`;
+}
+function bfQuality(bf) {
+  const notes = [];
+  if (bf.longest >= 10) notes.push(`มีช่วงที่ตอบคะแนนเดียวกันติดกัน ${bf.longest} ข้อ`);
+  if (S.bfSecs && S.bfSecs < 150) notes.push('ทำเสร็จเร็วมาก');
+  return notes.length ? notes.join(' และ') + ' ผลบางด้านจึงอาจคลาดเคลื่อน ลองทำใหม่ตอนมีเวลาได้' : '';
+}
+
 function bestfit() {
   const r = E.result(S.ans, S.extra), top = r.top3;
   view.innerHTML = `<div class="sec">ขั้นสุดท้าย · ยืนยันผล</div><h2>อ่านแล้ว ข้อไหน "นี่แหละเรา" ที่สุด</h2>
@@ -284,7 +349,8 @@ function resultView() {
     const [d1, a1] = E.TYPES[t], [d2, a2] = E.TYPES[o];
     return `ตัวอักษรต่างกัน: ${ls} · ฟังก์ชันหลัก/เสริม ${d1}-${a1} เทียบกับ ${d2}-${a2}`; };
   const alts = r.ranked.map(x => x.type).filter(x => x !== t).slice(0, 3);
-  const secs = [['ov', 'ภาพรวม'], ['fn', 'ฟังก์ชัน'], ['sw', 'จุดแข็ง/จุดระวัง'], ['gr', 'ตอนเครียด'], ['wk', 'การทำงาน'], ['rl', 'ความสัมพันธ์'], ['cr', 'อาชีพ'], ['gw', 'การเติบโต'], ['dm', 'มิติ'], ['al', 'ไทป์ใกล้เคียง']];
+  const bf = B.score(S.bf);
+  const secs = [['ov', 'ภาพรวม'], ['fn', 'ฟังก์ชัน'], ['sw', 'จุดแข็ง/จุดระวัง'], ['gr', 'ตอนเครียด'], ['wk', 'การทำงาน'], ['rl', 'ความสัมพันธ์'], ['cr', 'อาชีพ'], ['gw', 'การเติบโต'], ['dm', 'มิติ'], ['al', 'ไทป์ใกล้เคียง'], ...(S.peek ? [] : [['bf', 'Big Five']])];
   view.innerHTML = `${S.peek ? `<div class="callout">คุณกำลังอ่านรายงานของ <b>${t}</b> เพื่อเปรียบเทียบ ผลของคุณคือ <b>${mine}</b> <button class="btn ghost sm" id="back-mine">กลับไปผลของฉัน</button></div>` : ''}
     <div class="sec">${S.peek ? 'รายงานไทป์' : 'รายงานผลของคุณ'}</div><div class="type">${t}</div>
     <p class="tname">${esc(T.name)}</p>
@@ -292,6 +358,7 @@ function resultView() {
     <div class="chips"><span class="chip">${esc(temp.name)}</span><span class="chip">${esc(style.name)}</span>${S.peek ? '' : `<span class="chip">ความชัดของผล: ${clarity}</span>`}</div>
     ${!S.peek && S.chosen === 'none' ? '<p class="small muted">คุณบอกว่าคำอธิบายไม่ตรงสักข้อ ผลนี้จึงมาจากคะแนนอย่างเดียว ลองอ่านไทป์ใกล้เคียงท้ายรายงานประกอบ</p>' : ''}
     ${S.peek ? '' : compareNote(mine)}
+    ${S.peek || bf ? '' : '<div class="callout small">ผลนี้มาจากส่วนที่ 1 ทำ <b>ส่วนที่ 2 (Big Five 120 ข้อ)</b> ต่อเพื่อให้รายงานและ PDF ละเอียดขึ้นอีก 30 ด้าน <button class="btn ghost sm" data-go="bf">ไปที่ส่วนที่ 2</button></div>'}
     <nav class="navrow" aria-label="ส่วนของรายงาน">${secs.map(([id, n]) => `<button class="pill" data-go="${id}">${n}</button>`).join('')}</nav>
 
     <h3 id="s-ov">ภาพรวม</h3><p>${esc(T.core)}</p>
@@ -323,10 +390,13 @@ function resultView() {
     ${alts.map(o => `<div class="alt"><div><b>${o}</b> · ${esc(R.TYPES[o].name)}<p class="small muted">${diff(o)}</p></div><button class="btn ghost sm" data-peek="${o}">อ่าน</button></div>`).join('')}
     ${S.peek ? '' : `<p class="small muted" style="margin-top:10px">${S.chosen === r.top3[0] ? 'ไทป์ที่คุณเลือกตรงกับไทป์ที่ได้คะแนนสูงสุด' : 'ไทป์ที่คุณเลือกต่างจากไทป์ที่ได้คะแนนสูงสุด ซึ่งเกิดได้ ผลสุดท้ายยึดตามที่คุณเลือก เพราะคุณรู้จักตัวเองดีที่สุด'}</p>`}
 
+    ${S.peek ? '' : bfSection(bf, mine)}
+
     <h3>เก็บผลไว้</h3>
     ${S.peek ? '' : `<div class="pdfbox" id="pdfbox"><label for="pname">ชื่อที่จะแสดงบนรายงาน PDF</label>
       <input id="pname" maxlength="60" autocomplete="name" placeholder="เช่น สมชาย ใจดี" value="${esc(S.name || '')}">
-      <button class="btn" id="pdf">ดาวน์โหลดรายงาน PDF</button>
+      <button class="btn" id="pdf">ดาวน์โหลดรายงาน PDF${bf ? ' ฉบับเต็ม' : ''}</button>
+      ${bf ? '' : '<p class="small muted" style="margin:8px 0 0">ตอนนี้ PDF จะมีเฉพาะส่วนไทป์ ทำส่วนที่ 2 ให้ครบก่อนเพื่อได้ฉบับเต็มพร้อม Big Five</p>'}
       <p class="small muted" id="pdfnote" style="margin:8px 0 0">ชื่อนี้ใช้แค่บนไฟล์ของคุณ ไม่ถูกส่งไปที่ไหน</p></div>`}
     <div class="row" style="justify-content:flex-start"><button class="btn ghost" id="copysum">คัดลอกสรุปผล</button><button class="btn ghost" id="again">ทำใหม่</button></div>
     <div class="toast" id="toast" role="status"></div>
@@ -341,6 +411,7 @@ function resultView() {
   };
   view.querySelectorAll('[data-go]').forEach(b => b.onclick = () => view.querySelector('#s-' + b.dataset.go).scrollIntoView({ behavior: 'smooth', block: 'start' }));
   view.querySelectorAll('[data-peek]').forEach(b => b.onclick = () => { S.peek = b.dataset.peek; save(); render(); window.scrollTo(0, 0); });
+  const bg = view.querySelector('#bfgo'); if (bg) bg.onclick = () => { S.stage = 'bf'; let k = 0; while (k < 119 && S.bf[k]) k++; S.bi = k; /* first unanswered item */ render(); window.scrollTo(0, 0); };
   const bm = view.querySelector('#back-mine'); if (bm) bm.onclick = () => { S.peek = null; save(); render(); window.scrollTo(0, 0); };
   view.querySelector('#again').onclick = () => { S = fresh(); save(); render(); };
   view.querySelector('#copysum').onclick = () => { const M = R.TYPES[mine], ms = E.TYPES[mine];
@@ -356,7 +427,7 @@ function resultView() {
       if (!name) { note.textContent = 'กรอกชื่อก่อนนะ'; inp.focus(); return; }
       pb.disabled = true;
       try {
-        const blob = await window.ReportPDF.build({ name, type: mine, r, E, R }, (i, n) => { note.textContent = `กำลังสร้างรายงาน… ${i}/${n}`; });
+        const blob = await window.ReportPDF.build({ name, type: mine, r, E, R, B, bf, quality: bf && bfQuality(bf) }, (i, n) => { note.textContent = `กำลังสร้างรายงาน… ${i}/${n}`; });
         const safe = name.replace(/[\\/:*?"<>|]/g, '').slice(0, 60), fname = `รายงานบุคลิกภาพ-${mine}-${safe}.pdf`;
         if (!inClaude()) { // ordinary website: plain browser download
           const url = URL.createObjectURL(blob), a = document.createElement('a');
@@ -380,7 +451,7 @@ function resultView() {
       } finally { pb.disabled = false; }
     };
   }
-  view.querySelector('#copy').onclick = () => copyText(JSON.stringify({ v: E.version, auto: r.top3[0], top3: r.top3, chosen: S.chosen, prior: S.prior || null, wish: S.wish || null, order: S.order, dims: r.dims, ans: S.ans, extra: S.extra, open: S.open }));
+  view.querySelector('#copy').onclick = () => copyText(JSON.stringify({ v: E.version, auto: r.top3[0], top3: r.top3, chosen: S.chosen, prior: S.prior || null, wish: S.wish || null, order: S.order, dims: r.dims, ans: S.ans, extra: S.extra, open: S.open, bf: S.bf.join(''), bfSecs: S.bfSecs || null }));
 }
 
 render();
