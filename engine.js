@@ -186,6 +186,6 @@
     return { ...r, top3: r.ranked.slice(0, 3).map(x => x.type), gap: +(r.ranked[0].score - r.ranked[1].score).toFixed(3) };
   }
 
-  const API = { DIM, FN4, FN2, STYLE, TEMP, GRIP, OPEN, POOL, DOMPOOL, TYPES, DESC, FNAME, W, rank, followUp, result, version: '2.2-proto' };
+  const API = { DIM, FN4, FN2, STYLE, TEMP, GRIP, OPEN, POOL, DOMPOOL, TYPES, DESC, FNAME, W, rank, followUp, result, version: '2.3-proto' };
   if (typeof module !== 'undefined') module.exports = API; else root.Engine = API;
 })(this);
