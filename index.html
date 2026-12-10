@@ -317,7 +317,9 @@ function resultView() {
         const safe = name.replace(/[\\/:*?"<>|]/g, '').slice(0, 60), fname = `รายงานบุคลิกภาพ-${mine}-${safe}.pdf`;
         if (!inClaude()) { // ordinary website: plain browser download
           const url = URL.createObjectURL(blob), a = document.createElement('a');
-          a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+          const ascii = safe.replace(/[^A-Za-z0-9 ._-]/g, '').trim().replace(/\s+/g, '-');
+          a.href = url; a.download = `personality-report-${mine}${ascii ? '-' + ascii : ''}.pdf`; // Thai filenames get dropped by some browsers
+          document.body.appendChild(a); a.click(); a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 60000);
           note.textContent = 'ดาวน์โหลดแล้ว ดูไฟล์ได้ในแอป "ไฟล์" หรือโฟลเดอร์ดาวน์โหลด'; return;
         }
