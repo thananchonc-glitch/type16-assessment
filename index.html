@@ -335,6 +335,14 @@ function compareNote(mine) {
   return out.length ? `<div class="callout small">${out.map(x => `<p style="margin:0 0 6px">${x}</p>`).join('')}</div>` : '';
 }
 
+// Shows the type from the answers' scores next to the type they picked, and says plainly when the two differ.
+function scoreNote(mine, auto) {
+  if (S.chosen === 'none') return '';
+  if (mine === auto) return `<div class="callout small"><p style="margin:0">ไทป์ที่คุณเลือก <b>${mine}</b> ตรงกับไทป์ที่ได้จากคะแนนคำตอบ <b>${auto}</b></p></div>`;
+  return `<div class="callout small"><p style="margin:0 0 6px"><b>ไทป์ที่คุณเลือก: ${mine}</b> · <b>ไทป์จากคะแนนคำตอบ: ${auto}</b></p>
+    <p style="margin:0">สองผลนี้ไม่ตรงกัน รายงานด้านล่างเป็นของไทป์ที่คุณเลือก ส่วนคะแนนจากคำตอบชี้ไปที่ ${auto} ลองอ่านทั้งสองแบบ หรือให้คนที่รู้จักคุณดีช่วยดูว่าแบบไหนเหมือนคุณกว่า <button class="btn ghost sm" data-peek="${auto}">อ่าน ${auto}</button></p></div>`;
+}
+
 function resultView() {
   const r = E.result(S.ans, S.extra);
   const mine = S.chosen && S.chosen !== 'none' ? S.chosen : r.top3[0];
@@ -358,6 +366,7 @@ function resultView() {
     <p>${esc(E.DESC[t])}</p>
     <div class="chips"><span class="chip">${esc(temp.name)}</span><span class="chip">${esc(style.name)}</span>${S.peek ? '' : `<span class="chip">Subtype: ${sub.main.name}</span><span class="chip">ความชัดของผล: ${clarity}</span>`}</div>
     ${!S.peek && S.chosen === 'none' ? '<p class="small muted">คุณบอกว่าคำอธิบายไม่ตรงสักข้อ ผลนี้จึงมาจากคะแนนอย่างเดียว ลองอ่านไทป์ใกล้เคียงท้ายรายงานประกอบ</p>' : ''}
+    ${S.peek ? '' : scoreNote(mine, r.top3[0])}
     ${S.peek ? '' : compareNote(mine)}
     ${S.peek || bf ? '' : '<div class="callout small">ผลนี้มาจากส่วนที่ 1 ทำ <b>ส่วนที่ 2 (Big Five 120 ข้อ)</b> ต่อเพื่อให้รายงานและ PDF ละเอียดขึ้นอีก 30 ด้าน <button class="btn ghost sm" data-go="bf">ไปที่ส่วนที่ 2</button></div>'}
     <nav class="navrow" aria-label="ส่วนของรายงาน">${secs.map(([id, n]) => `<button class="pill" data-go="${id}">${n}</button>`).join('')}</nav>
@@ -394,7 +403,6 @@ function resultView() {
 
     <h3 id="s-al">ไทป์ใกล้เคียง</h3>
     ${alts.map(o => `<div class="alt"><div><b>${o}</b> · ${esc(R.TYPES[o].name)}<p class="small muted">${diff(o)}</p></div><button class="btn ghost sm" data-peek="${o}">อ่าน</button></div>`).join('')}
-    ${S.peek ? '' : `<p class="small muted" style="margin-top:10px">${S.chosen === r.top3[0] ? 'ไทป์ที่คุณเลือกตรงกับไทป์ที่ได้คะแนนสูงสุด' : 'ไทป์ที่คุณเลือกต่างจากไทป์ที่ได้คะแนนสูงสุด ซึ่งเกิดได้ ผลสุดท้ายยึดตามที่คุณเลือก เพราะคุณรู้จักตัวเองดีที่สุด'}</p>`}
 
     ${S.peek ? '' : bfSection(bf, mine)}
 
