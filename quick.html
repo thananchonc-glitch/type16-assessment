@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รู้จักตัวเองใน 3 นาที · 16 ไทป์ + Big Five ฉบับสั้น</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap">
+<style>
+/* Short version for customers: same look as the full assessment, one result card readable at a glance */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#151a1f);--card:light-dark(#ffffff,#1f262d);--ink:light-dark(#1d232b,#e8ebef);
+--muted:light-dark(#646b75,#a3abb6);--accent:light-dark(#1f6f78,#6cc3cc);--accent-ink:light-dark(#ffffff,#0f1e21);--soft:light-dark(#e6f0f1,#22343a);--line:light-dark(#dcd8d1,#33404a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Sarabun',system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:clamp(14px,4vw,32px) 14px 40px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:12px;min-height:40px}
+.top .label{font-size:14px;color:var(--muted);white-space:nowrap}
+.progress{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--accent);transition:width .25s}
+.card{background:var(--card);border-radius:18px;padding:clamp(18px,5vw,30px);box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 28px rgba(0,0,0,.06)}
+h1{font-size:clamp(28px,7vw,38px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(21px,5vw,26px);line-height:1.3;margin:0 0 16px;text-wrap:balance}
+h3{font-size:18px;margin:22px 0 8px}
+p{margin:0 0 10px}.muted{color:var(--muted)}.small{font-size:14px}
+.sec{font-size:14px;color:var(--accent);font-weight:600;margin-bottom:6px}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:2px solid transparent;border-radius:12px;padding:14px 16px;min-height:48px;cursor:pointer}
+.opt:hover{border-color:var(--line)}.opt.sel{border-color:var(--accent);background:var(--soft)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.likert{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.likert .opt{text-align:center;padding:10px 4px;font-size:13px;line-height:1.3}
+.likert .opt b{display:block;font-size:20px;color:var(--accent)}
+.row{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;border-radius:12px;padding:12px 22px;min-height:44px;cursor:pointer;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--accent)}
+.type{font-size:clamp(60px,18vw,92px);font-weight:700;letter-spacing:4px;color:var(--accent);line-height:1;text-align:center}
+.tname{font-size:22px;font-weight:700;margin:6px 0 6px;text-align:center}
+.lead{text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;justify-content:center}
+.chip{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px}
+.letters{display:grid;gap:8px;margin:10px 0}
+.letter{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 12px}
+.letter b{font-size:26px;color:var(--accent);text-align:center}
+.letter p{margin:0;line-height:1.35}.letter span{font-size:13px;color:var(--muted)}
+.bf{padding:8px 0;border-bottom:1px solid var(--line)}
+.bf .h{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.bf .h small{font-weight:400;color:var(--muted)}
+.bf .bar{height:9px;background:var(--line);border-radius:5px;overflow:hidden;margin:5px 0}
+.bf .bar span{display:block;height:100%;background:var(--accent)}
+.bf p{margin:0;font-size:14px}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+@media(prefers-reduced-motion:reduce){.progress span{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top" id="top" hidden><div class="progress"><span id="bar" style="width:0"></span></div><span class="label" id="count"></span></div>
+  <div class="card" id="view"><p>กำลังโหลด…</p></div>
+</main>
+<script src="engine.js"></script>
+<script src="report.js"></script>
+<script src="bigfive.js"></script>
+<script>
+{
+const E = window.Engine, R = window.Report, B = window.BigFive;
+const KEY = 'type16-quick-v1';
+const view = document.getElementById('view'), topEl = document.getElementById('top'), bar = document.getElementById('bar'), count = document.getElementById('count');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Part 1: 3 two-choice items per letter pair, taken from the full assessment's screening items (odd count, so every letter comes out one way)
+const TYPE_IDS = ['ei1', 'sn1', 'tf1', 'jp1', 'ei3', 'sn2', 'tf3', 'jp2', 'ei5', 'sn4', 'tf4', 'jp5'];
+const DIMS = Object.fromEntries(E.DIM.map(d => [d.id, d]));
+const TYPE_Q = TYPE_IDS.map(id => DIMS[id]);
+// Part 2: 2 items per Big Five domain (one keyed each way), taken from the full IPIP-NEO-120 item list
+const BF_IDX = [31, 66, 43, 73, 24, 99, 90, 115, 2, 47];
+const BF_Q = BF_IDX.map(i => { const [text, key, f] = B.ITEMS[i]; return { text, key, d: f[0] }; });
+const N1 = TYPE_Q.length, N2 = BF_Q.length, TOTAL = N1 + N2;
+
+// What each letter means, in plain words
+const LETTER = {
+  E: ['ได้พลังจากผู้คน', 'ยิ่งได้เจอคนยิ่งมีแรง คิดออกระหว่างได้คุย'],
+  I: ['ได้พลังจากเวลาส่วนตัว', 'ชอบคิดให้เข้าที่ก่อนพูด เติมแรงด้วยความเงียบ'],
+  S: ['เชื่อสิ่งที่เห็นจริง', 'จำรายละเอียด ชอบตัวอย่างที่จับต้องได้'],
+  N: ['มองภาพรวมและความเป็นไปได้', 'ชอบหาความหมาย และคิดต่อว่า "ถ้าเป็นแบบนั้นล่ะ"'],
+  T: ['ตัดสินใจด้วยเหตุผล', 'ดูข้อดีข้อเสีย พูดตรงเพื่อให้งานดีขึ้น'],
+  F: ['ตัดสินใจด้วยใจ', 'คิดถึงความรู้สึกของคนที่เกี่ยวข้องก่อน'],
+  J: ['ชอบวางแผนให้ชัด', 'รู้ล่วงหน้าแล้วสบายใจ ทำตามแผนได้ดี'],
+  P: ['ชอบยืดหยุ่น', 'ค่อยๆ ดูไปตามจังหวะ ปรับตัวเก่ง'],
+};
+const PAIRS = [['EI', 'E', 'I'], ['SN', 'S', 'N'], ['TF', 'T', 'F'], ['JP', 'J', 'P']];
+
+let S = load() || fresh();
+function fresh() { return { stage: 'intro', i: 0, ab: {}, bf: [] }; }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.ab && Array.isArray(s.bf) ? s : null; } catch (e) { return null; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+function render() {
+  save();
+  const done = S.stage === 'type' ? S.i : S.stage === 'bf' ? N1 + S.i : 0;
+  topEl.hidden = !(S.stage === 'type' || S.stage === 'bf');
+  bar.style.width = Math.round(done / TOTAL * 100) + '%';
+  count.textContent = (done + 1) + '/' + TOTAL;
+  if (S.stage === 'intro') return intro();
+  if (S.stage === 'type') return typeView();
+  if (S.stage === 'bf') return bfView();
+  return resultView();
+}
+
+function intro() {
+  const resume = S.i > 0 || S.stage !== 'intro' && Object.keys(S.ab).length;
+  view.innerHTML = `<div class="sec">ฉบับสั้น · ${TOTAL} ข้อ · ประมาณ 3 นาที</div>
+  <h1>รู้จักตัวเองระหว่างรอกาแฟ</h1>
+  <p>ตอบ ${N1} ข้อแบบเลือกหนึ่งในสอง เพื่อดู <b>ไทป์ 16 แบบ</b> แล้วอีก ${N2} ข้อสั้นๆ เพื่อดู <b>Big Five 5 ด้าน</b> จบแล้วได้ผลหน้าเดียว อ่านเข้าใจได้ทันที</p>
+  <p class="small muted">ตอบตามที่ทำจริง ไม่ใช่ตามที่อยากเป็น ไม่มีคำตอบถูกหรือผิด คำตอบเก็บไว้ในเครื่องของคุณเท่านั้น</p>
+  <div class="row"><button class="btn" id="go">เริ่มเลย</button>${resume ? '<button class="btn ghost" id="reset">เริ่มใหม่</button>' : ''}</div>`;
+  view.querySelector('#go').onclick = () => { S.stage = Object.keys(S.ab).length >= N1 ? (S.bf.filter(Boolean).length >= N2 ? 'result' : 'bf') : 'type'; render(); };
+  const r = view.querySelector('#reset'); if (r) r.onclick = () => { S = fresh(); render(); };
+}
+
+function next() {
+  S.i++;
+  if (S.stage === 'type' && S.i >= N1) { S.stage = 'bf'; S.i = 0; }
+  else if (S.stage === 'bf' && S.i >= N2) { S.stage = 'result'; S.i = 0; }
+  render(); window.scrollTo(0, 0);
+}
+function back() {
+  if (S.i > 0) S.i--;
+  else if (S.stage === 'bf') { S.stage = 'type'; S.i = N1 - 1; }
+  else S.stage = 'intro';
+  render();
+}
+
+function typeView() {
+  const q = TYPE_Q[S.i], cur = S.ab[q.id];
+  view.innerHTML = `<div class="sec">ส่วนที่ 1 · เลือกข้อที่ใกล้ตัวคุณกว่า</div><h2>${esc(q.q)}</h2><div class="opts">
+    ${[['A', q.A], ['B', q.B]].map(([k, t]) => `<button class="opt ${cur === k ? 'sel' : ''}" data-k="${k}">${esc(t)}</button>`).join('')}
+  </div><div class="row"><button class="btn ghost" id="back">ย้อนกลับ</button></div>`;
+  view.querySelectorAll('.opt').forEach(b => b.onclick = () => { S.ab[q.id] = b.dataset.k; next(); });
+  view.querySelector('#back').onclick = back;
+}
+
+function bfView() {
+  const q = BF_Q[S.i], cur = S.bf[S.i];
+  view.innerHTML = `<div class="sec">ส่วนที่ 2 · Big Five</div>
+    <p class="small muted" style="margin-bottom:2px">ข้อความนี้ตรงกับคุณแค่ไหน</p><h2>${esc(q.text)}</h2>
+    <div class="opts likert">${B.SCALE.map(([v, l]) => `<button class="opt ${cur === v ? 'sel' : ''}" data-v="${v}"><b>${v}</b>${l}</button>`).join('')}</div>
+    <div class="row"><button class="btn ghost" id="back">ย้อนกลับ</button></div>`;
+  view.querySelectorAll('.opt').forEach(b => b.onclick = () => { S.bf[S.i] = +b.dataset.v; next(); });
+  view.querySelector('#back').onclick = back;
+}
+
+// Letters: count A (first pole) against B for each pair. 3 items, so 3-0 reads as clear and 2-1 as a lean.
+function typeResult() {
+  return PAIRS.map(([dim, a, b]) => {
+    let na = 0; TYPE_Q.filter(q => q.dim === dim).forEach(q => { if (S.ab[q.id] === 'A') na++; });
+    const letter = na >= 2 ? a : b, strength = Math.max(na, 3 - na);
+    return { letter, clear: strength === 3 };
+  });
+}
+// Big Five: 2 items per domain, raw 2-10
+function bfResult() {
+  const sc = {}; BF_Q.forEach((q, i) => { const v = S.bf[i] || 3; sc[q.d] = (sc[q.d] || 0) + (q.key === '+' ? v : 6 - v); });
+  return sc;
+}
+const bfLevel = v => v >= 8 ? 'สูง' : v <= 4 ? 'ต่ำ' : 'กลางๆ';
+const bfText = (d, v) => v >= 8 ? B.DOMAINS[d].hi : v <= 4 ? B.DOMAINS[d].lo : B.DOMAINS[d].mid;
+
+function resultView() {
+  const L = typeResult(), t = L.map(x => x.letter).join(''), T = R.TYPES[t], bf = bfResult();
+  view.innerHTML = `<div class="sec" style="text-align:center">ผลของคุณ</div>
+    <div class="type">${t}</div>
+    <p class="tname">${esc(T.name)}</p>
+    <p class="lead">${esc(E.DESC[t])}</p>
+    <div class="chips">${T.str.slice(0, 3).map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div>
+    <h3>4 ตัวอักษรของคุณ</h3>
+    <div class="letters">${L.map(x => `<div class="letter"><b>${x.letter}</b><p>${esc(LETTER[x.letter][0])}<br><span>${esc(LETTER[x.letter][1])}${x.clear ? '' : ' · เอนมาทางนี้เล็กน้อย'}</span></p></div>`).join('')}</div>
+    <h3>Big Five: 5 ด้านของคุณ</h3>
+    ${B.ORDER.map(d => { const v = bf[d], D = B.DOMAINS[d];
+      return `<div class="bf"><div class="h"><span>${esc(D.th)}</span><small>${bfLevel(v)}</small></div><div class="bar"><span style="width:${Math.round((v - 2) / 8 * 100)}%"></span></div><p>${esc(bfText(d, v))}</p></div>`; }).join('')}
+    <p class="note">ผลนี้มาจากคำถาม ${TOTAL} ข้อ จึงเป็นภาพคร่าวๆ ถ้าอยากได้ผลละเอียด ลองแบบเต็มได้ที่ลิงก์ด้านล่าง · อิงทฤษฎีไทปของ Jung และ Big Five (IPIP) ไม่ใช่แบบทดสอบ MBTI® อย่างเป็นทางการ และไม่ใช่การวินิจฉัยทางจิตวิทยา</p>
+    <div class="row"><button class="btn ghost" id="again">ทำใหม่</button><a class="btn" href="./">ลองแบบเต็ม</a></div>`;
+  view.querySelector('#again').onclick = () => { S = fresh(); S.stage = 'type'; render(); };
+}
+
+render();
+}
+</script>
+</body>
+</html>
