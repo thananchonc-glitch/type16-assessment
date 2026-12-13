@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>รู้จักตัวเองใน 3 นาที · 16 ไทป์ + Big Five ฉบับสั้น</title>
-<meta name="claude:search" content="แบบทดสอบบุคลิกภาพฉบับสั้น 22 ข้อสำหรับทำระหว่างรอ ตอบคำถามเลือกหนึ่งในสองเพื่อดูไทป์ 16 แบบ และให้คะแนน 1 ถึง 5 อีก 10 ข้อเพื่อดู Big Five 5 ด้าน จบแล้วได้ผลหน้าเดียวพร้อมแถบคะแนนและคำอธิบายสั้นๆ หน้าตาเป็นการ์ดคำถามบนพื้นสีอ่อน คล้าย personality quiz ออนไลน์">
+<meta name="claude:search" content="แบบทดสอบบุคลิกภาพฉบับสั้น 30 ข้อสำหรับทำระหว่างรอ ตอบ 20 ข้อด้วยการเลือกว่าใกล้ข้อความไหนมากกว่า 4 ระดับ เพื่อดูไทป์ 16 แบบ และให้คะแนน 1 ถึง 5 อีก 10 ข้อเพื่อดู Big Five 5 ด้าน จบแล้วได้ผลหน้าเดียวพร้อมแถบคะแนนและคำอธิบายสั้นๆ หน้าตาเป็นการ์ดคำถามบนพื้นสีอ่อน คล้าย personality quiz ออนไลน์">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap">
 <style>
@@ -51,12 +51,29 @@ p{margin:0 0 10px}.muted{color:var(--muted)}.small{font-size:14px}
 .bf .bar span{display:block;height:100%;background:var(--accent)}
 .bf p{margin:0;font-size:14px}
 .note{font-size:13px;color:var(--muted);margin-top:16px}
-@media(prefers-reduced-motion:reduce){.progress span{transition:none}}
+/* v3: two statements side by side, then a 4-step scale between them (no middle) */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.stmt{background:var(--bg);border-radius:12px;padding:12px 14px;line-height:1.45}
+.stmt b{display:block;color:var(--accent);font-size:15px;margin-bottom:2px}
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.scale .opt{text-align:center;padding:10px 4px;font-size:14px;line-height:1.3;min-height:56px}
+.scale .opt b{display:block;font-size:18px;color:var(--accent);letter-spacing:2px}
+/* One 3-minute bar for the whole test, from the first question, with the time left beside it. It only counts down
+   and then stays at 0:00 with a gentle note: nothing is skipped, nothing is scored differently. */
+.tick{--timer:light-dark(#e0218a,#ff5cb0);display:flex;align-items:center;gap:10px;margin:-2px 0 12px}
+.tbar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.tbar span{display:block;height:100%;width:100%;background:var(--timer);transition:width 1s linear}
+.tleft{font-size:14px;font-weight:600;color:var(--timer);white-space:nowrap;font-variant-numeric:tabular-nums;max-width:55%;overflow-wrap:anywhere}
+.tleft.done{white-space:normal;text-align:right;line-height:1.3}
+@media(prefers-reduced-motion:reduce){.progress span,.tbar span{transition:none}}
+.detail{margin:10px 0}.detail summary{cursor:pointer;color:var(--accent);font-weight:600}.detail h4{margin:12px 0 4px}.detail ol{margin:0;padding-left:20px}.detail li{margin:6px 0;line-height:1.35}.detail li small{color:var(--muted)}
+.fn{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:8px;align-items:center;margin:6px 0;font-size:14px}.fn b{color:var(--accent)}.fn .bar{margin:0}.fn small{color:var(--muted);text-align:right}.fn.on b{text-decoration:underline}.stack{display:grid;gap:6px;margin:8px 0}.stack div{background:var(--bg);border-radius:12px;padding:8px 12px;line-height:1.35}.stack span{font-size:13px;color:var(--muted)}.fnd{margin:0 0 8px 42px;font-size:13px;color:var(--muted);line-height:1.35}
 </style>
 </head>
 <body>
 <main>
   <div class="top" id="top" hidden><div class="progress"><span id="bar" style="width:0"></span></div><span class="label" id="count"></span></div>
+  <div class="tick" id="tick" hidden><div class="tbar" aria-hidden="true"><span id="tfill"></span></div><span class="tleft" id="tleft"></span></div>
   <div class="card" id="view"><p>กำลังโหลด…</p></div>
 </main>
 <script src="engine.js"></script>
@@ -65,17 +82,47 @@ p{margin:0 0 10px}.muted{color:var(--muted)}.small{font-size:14px}
 <script>
 {
 const E = window.Engine, R = window.Report, B = window.BigFive;
-const KEY = 'type16-quick-v1';
+const KEY = 'type16-quick-v3'; // v3: 4-step answers, older saved answers (v2 two-choice) are not reused
 const view = document.getElementById('view'), topEl = document.getElementById('top'), bar = document.getElementById('bar'), count = document.getElementById('count');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// Part 1: 3 two-choice items per letter pair, taken from the full assessment's screening items (odd count, so every letter comes out one way)
-const TYPE_IDS = ['ei1', 'sn1', 'tf1', 'jp1', 'ei3', 'sn2', 'tf3', 'jp2', 'ei5', 'sn4', 'tf4', 'jp5'];
-const DIMS = Object.fromEntries(E.DIM.map(d => [d.id, d]));
-const TYPE_Q = TYPE_IDS.map(id => DIMS[id]);
+// Part 1 (v3): 5 items per letter pair, 20 in all, written for this page from the full assessment's items.
+// Each item shows two statements and a 4-step answer with no middle: clearly the first, leaning first, leaning second,
+// clearly the second (stored as A2, A1, B1, B2; scored +2, +1, -1, -2 toward the first statement's letter).
+// Each item: [id, dim, question, first statement, second statement, the letter the FIRST statement points to].
+// Which letter comes first is mixed on purpose, and the order mixes the pairs, so a customer can't tell what an item measures.
+// Both options in an item describe something ordinary that people do, so neither reads as the "better" answer.
+const TYPE_Q = [
+  ['q1',  'EI', 'หลังวันที่เจอคนเยอะทั้งวัน', 'อยากกลับไปพักเงียบๆ ให้แรงกลับมา', 'ยังมีแรง อยากไปต่ออีกหน่อย', 'I'],
+  ['q2',  'SN', 'มีคนเล่าเรื่องให้ฟัง คุณมักจำได้', 'ประเด็นหรือความหมายของเรื่อง แม้รายละเอียดจะลืมไปบ้าง', 'ใครทำอะไร ที่ไหน ตามที่เกิดขึ้นจริง', 'N'],
+  ['q3',  'JP', 'เดินห้างหรือตลาดในวันว่าง ไม่ได้รีบอะไร', 'เดินดูไปเรื่อยๆ เจออะไรน่าสนใจก็แวะ', 'มีร้านที่ตั้งใจจะไปอยู่แล้ว แวะตามนั้น', 'P'],
+  ['q4',  'TF', 'เพื่อนเล่าปัญหาให้ฟัง สิ่งที่คุณทำก่อนคือ', 'ช่วยหาว่าปัญหาอยู่ตรงไหน และควรแก้ยังไง', 'ฟังและถามว่าเขารู้สึกยังไง ก่อนพูดถึงทางแก้', 'T'],
+  ['q5',  'EI', 'เวลาว่างในเดือนที่ผ่านมา ส่วนใหญ่คุณ', 'นัดเจอหรือคุยกับคนหลายกลุ่ม', 'อยู่กับตัวเอง หรือกับคนสนิทไม่กี่คน', 'E'],
+  ['q6',  'JP', 'นัดเพื่อนไปเที่ยวต่างจังหวัด', 'วางให้ชัดก่อนว่าจะไปไหน กี่โมง กินที่ไหน', 'นัดวันไว้ ส่วนจะไปไหนทำอะไร ค่อยดูหน้างาน', 'J'],
+  ['q7',  'SN', 'ได้ของใช้หรือแอปใหม่มา คุณมัก', 'ลองใช้กับเรื่องที่ทำอยู่ทันที ให้ใช้ได้คล่อง', 'สงสัยว่าทำไมเขาทำมาแบบนี้ และเอาไปทำอะไรได้อีกบ้าง', 'S'],
+  ['q8',  'TF', 'ดูหนังหรือซีรีส์จบ สิ่งที่คุณมักเอามาคุยต่อคือ', 'ตัวละครรู้สึกอะไร และฉากไหนที่กินใจ', 'เนื้อเรื่องสมเหตุสมผลไหม ตรงไหนไม่สมจริง', 'F'],
+  ['q9',  'EI', 'เวลาต้องคิดเรื่องยาก', 'คิดออกระหว่างได้คุยกับคนอื่น', 'ต้องคิดคนเดียวให้เข้าที่ก่อน แล้วค่อยพูด', 'E'],
+  ['q10', 'SN', 'เวลาต้องเรียนรู้อะไรใหม่ๆ คุณชอบ', 'เข้าใจหลักการก่อน แล้วลองหาวิธีของตัวเอง', 'ทำตามขั้นตอนที่มีคนสอนให้ได้ก่อน แล้วค่อยปรับ', 'N'],
+  ['q11', 'JP', 'ถ้ามีงานต้องส่งในอีกสองอาทิตย์ ปกติคุณทำยังไง', 'เก็บไว้ทำช่วงท้าย ตอนที่หัวแล่นที่สุด', 'แบ่งทำไปทีละนิดตั้งแต่แรก', 'P'],
+  ['q12', 'TF', 'เพื่อนขอให้ช่วยดูงานของเขา สิ่งแรกที่คุณพูดคือ', 'จุดที่ทำได้ดี เพื่อให้เขามีกำลังใจ', 'จุดที่ควรแก้ เพื่อให้งานดีขึ้น', 'F'],
+  ['q13', 'EI', 'ในวงคุยที่มีคนหลายคน คุณมัก', 'ฟังให้ครบก่อน แล้วพูดเมื่อมีเรื่องที่อยากเสริมจริงๆ', 'พูดความเห็นตั้งแต่ช่วงแรก', 'I'],
+  ['q14', 'SN', 'เรื่องที่คุณคุยกับคนสนิทได้นานๆ ไม่เบื่อ', 'เรื่องจริงรอบตัว เช่น คนที่รู้จัก ของกิน ที่เที่ยว', 'ไอเดีย ทฤษฎี หรือเรื่องที่อาจเกิดขึ้นในอนาคต', 'S'],
+  ['q15', 'TF', 'ต้องเลือกคนเข้าทีมหนึ่งคน ระหว่างคนที่เก่งกว่าแต่ทำงานด้วยยาก กับคนที่เก่งรองลงมาแต่เข้ากับทุกคน', 'เลือกคนที่เก่งกว่า แล้วค่อยหาวิธีทำงานด้วยกัน', 'เลือกคนที่ทีมทำงานด้วยแล้วราบรื่น', 'T'],
+  ['q16', 'JP', 'ต้องตัดสินใจเรื่องหนึ่ง แต่ข้อมูลยังไม่ครบ', 'ตัดสินใจจากที่มี จะได้ไปต่อ', 'รอดูข้อมูลเพิ่มอีกหน่อย เผื่อมีทางที่ดีกว่า', 'J'],
+  ['q17', 'EI', 'มีเรื่องดีใจหรือไม่สบายใจ คุณมัก', 'คิดเรื่องนั้นกับตัวเองก่อน แล้วค่อยเล่าให้คนสนิทฟัง', 'เล่าให้คนรอบตัวฟังไม่นานหลังจากนั้น', 'I'],
+  ['q18', 'SN', 'ตอนนั่งรออะไรเฉยๆ เช่น รอคิวหรือรอรถ ในหัวคุณมัก', 'สังเกตสิ่งรอบตัว ทั้งคน ร้าน และป้ายต่างๆ', 'ความคิดลอยไปเรื่องอื่น แล้วต่อยอดไปเรื่อยๆ', 'S'],
+  ['q19', 'TF', 'ในวงคุยมีคนพูดสิ่งที่คุณคิดว่าไม่ถูก', 'เลือกจังหวะพูดแบบนุ่มๆ หรือปล่อยไปถ้าไม่ใช่เรื่องใหญ่', 'แย้งตรงๆ เพื่อให้ได้ข้อสรุปที่ถูก', 'F'],
+  ['q20', 'JP', 'วันหยุดที่ไม่มีนัดและไม่มีงานค้าง', 'ตื่นมาแล้วค่อยดูว่าอยากทำอะไร', 'มีรายการในใจว่าจะทำอะไรบ้าง', 'P'],
+].map(([id, dim, q, A, B, a]) => ({ id, dim, q, A, B, a }));
+const OTHER = { E: 'I', I: 'E', S: 'N', N: 'S', T: 'F', F: 'T', J: 'P', P: 'J' };
+const STEP = { A2: 2, A1: 1, B1: -1, B2: -2 };
+const SCALE4 = [['A2', 'A', 'ใช่เลย'], ['A1', 'A', 'ก็ใช่นะ'], ['B1', 'B', 'ก็ใช่นะ'], ['B2', 'B', 'ใช่เลย']];
+// Points toward a given letter from one answer (0 if unanswered)
+const pointsFor = (q, letter) => (STEP[S.ab[q.id]] || 0) * (q.a === letter ? 1 : -1);
 // Part 2: 2 items per Big Five domain (one keyed each way), taken from the full IPIP-NEO-120 item list
 const BF_IDX = [31, 66, 43, 73, 24, 99, 90, 115, 2, 47];
-const BF_Q = BF_IDX.map(i => { const [text, key, f] = B.ITEMS[i]; return { text, key, d: f[0] }; });
+const BF_TEXT = { 31: 'อยู่ท่ามกลางคนเยอะๆ แล้วรู้สึกสบายๆ ไม่เกร็ง', 66: 'วันว่าง อยากอยู่คนเดียวมากกว่าออกไปเจอคน', 43: 'เห็นใครดูไม่สบายใจ มักเข้าไปถามไถ่หรือช่วยเหลือ', 24: 'ก่อนออกจากบ้านหรือเริ่มงาน มักเช็กของและวางแผนไว้ก่อน', 99: 'ใช้ของเสร็จมักวางไว้ตรงนั้นเลย ไม่ค่อยเก็บเข้าที่', 90: 'เครียดง่ายแม้กับเรื่องเล็กๆ น้อยๆ', 2: 'ชอบเพ้อฝันหรือคิดไอเดียแปลกใหม่บ่อยๆ', 47: 'มักไปร้านเดิม สั่งเมนูเดิม มากกว่าลองของใหม่' }; // plainer wording for this page
+const BF_Q = BF_IDX.map(i => { const [text, key, f] = B.ITEMS[i]; return { text: BF_TEXT[i] || text, key, d: f[0] }; });
 const N1 = TYPE_Q.length, N2 = BF_Q.length, TOTAL = N1 + N2;
 
 // What each letter means, in plain words
@@ -96,10 +143,38 @@ function fresh() { return { stage: 'intro', i: 0, ab: {}, bf: [] }; }
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.ab && Array.isArray(s.bf) ? s : null; } catch (e) { return null; } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
+// The 3-minute bar starts at the first question; a new start (เริ่มใหม่ / ทำใหม่) gets a fresh S with no t0.
+const LIMIT = 180, tickEl = document.getElementById('tick'), tfill = document.getElementById('tfill'), tleft = document.getElementById('tleft');
+let tickTimer = null;
+// Each question answered for the first time adds 3 seconds, until time has run out once.
+const BONUS = 3, answered = () => Object.keys(S.ab).length + S.bf.filter(v => v).length;
+function timeLeft() {
+  if (S.out) return 0;
+  const left = Math.max(0, LIMIT + BONUS * answered() - Math.floor((Date.now() - S.t0) / 1000));
+  if (!left) { S.out = true; save(); }
+  return left;
+}
+function tickDraw() {
+  const left = timeLeft();
+  tfill.style.width = Math.min(100, left / LIMIT * 100) + '%';
+  tleft.textContent = left > 0 ? Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') : 'หมดเวลาแล้ว ทำต่อได้นะ';
+  tleft.classList.toggle('done', !left);
+  if (!left && tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+}
+function tickBar() {
+  const on = S.stage === 'type' || S.stage === 'bf';
+  if (on && !S.t0) S.t0 = Date.now();
+  tickEl.hidden = !on;
+  if (!on) { if (tickTimer) { clearInterval(tickTimer); tickTimer = null; } return; }
+  tickDraw();
+  if (!tickTimer && timeLeft() > 0) tickTimer = setInterval(tickDraw, 1000);
+}
+
 function render() {
   save();
   const done = S.stage === 'type' ? S.i : S.stage === 'bf' ? N1 + S.i : 0;
   topEl.hidden = !(S.stage === 'type' || S.stage === 'bf');
+  tickBar();
   bar.style.width = Math.round(done / TOTAL * 100) + '%';
   count.textContent = (done + 1) + '/' + TOTAL;
   if (S.stage === 'intro') return intro();
@@ -112,7 +187,8 @@ function intro() {
   const resume = S.i > 0 || S.stage !== 'intro' && Object.keys(S.ab).length;
   view.innerHTML = `<div class="sec">ฉบับสั้น · ${TOTAL} ข้อ · ประมาณ 3 นาที</div>
   <h1>รู้จักตัวเองระหว่างรอกาแฟ</h1>
-  <p>ตอบ ${N1} ข้อแบบเลือกหนึ่งในสอง เพื่อดู <b>ไทป์ 16 แบบ</b> แล้วอีก ${N2} ข้อสั้นๆ เพื่อดู <b>Big Five 5 ด้าน</b> จบแล้วได้ผลหน้าเดียว อ่านเข้าใจได้ทันที</p>
+  <p>ตอบ ${N1} ข้อ เลือกว่าตัวเองใกล้ข้อความไหนมากกว่า เพื่อดู <b>ไทป์ 16 แบบ</b> แล้วอีก ${N2} ข้อสั้นๆ เพื่อดู <b>Big Five 5 ด้าน</b> จบแล้วได้ผลหน้าเดียว อ่านเข้าใจได้ทันที</p>
+  <p>ตอบตามที่ทำจริงบ่อยๆ ไม่ต้องคิดนานนะ มีแถบเวลาเล็กๆ ราว 3 นาทีไว้ให้ดูเฉยๆ หมดแล้วก็ยังตอบต่อได้ตามปกติ</p>
   <p class="small muted">ตอบตามที่ทำจริง ไม่ใช่ตามที่อยากเป็น ไม่มีคำตอบถูกหรือผิด คำตอบเก็บไว้ในเครื่องของคุณเท่านั้น</p>
   <div class="row"><button class="btn" id="go">เริ่มเลย</button>${resume ? '<button class="btn ghost" id="reset">เริ่มใหม่</button>' : ''}</div>`;
   view.querySelector('#go').onclick = () => { S.stage = Object.keys(S.ab).length >= N1 ? (S.bf.filter(Boolean).length >= N2 ? 'result' : 'bf') : 'type'; render(); };
@@ -134,9 +210,10 @@ function back() {
 
 function typeView() {
   const q = TYPE_Q[S.i], cur = S.ab[q.id];
-  view.innerHTML = `<div class="sec">ส่วนที่ 1 · เลือกข้อที่ใกล้ตัวคุณกว่า</div><h2>${esc(q.q)}</h2><div class="opts">
-    ${[['A', q.A], ['B', q.B]].map(([k, t]) => `<button class="opt ${cur === k ? 'sel' : ''}" data-k="${k}">${esc(t)}</button>`).join('')}
-  </div><div class="row"><button class="btn ghost" id="back">ย้อนกลับ</button></div>`;
+  view.innerHTML = `<div class="sec">ส่วนที่ 1 · คุณใกล้ข้อไหนมากกว่า</div><h2>${esc(q.q)}</h2>
+    <div class="pair"><div class="stmt"><b>A</b>${esc(q.A)}</div><div class="stmt"><b>B</b>${esc(q.B)}</div></div>
+    <div class="opts scale">${SCALE4.map(([k, side, word]) => `<button class="opt ${cur === k ? 'sel' : ''}" data-k="${k}" aria-label="${word} ${side}">${word}<b>${side}</b></button>`).join('')}</div>
+    <div class="row"><button class="btn ghost" id="back">ย้อนกลับ</button></div>`;
   view.querySelectorAll('.opt').forEach(b => b.onclick = () => { S.ab[q.id] = b.dataset.k; next(); });
   view.querySelector('#back').onclick = back;
 }
@@ -151,12 +228,14 @@ function bfView() {
   view.querySelector('#back').onclick = back;
 }
 
-// Letters: count A (first pole) against B for each pair. 3 items, so 3-0 reads as clear and 2-1 as a lean.
+// Letters: add the points toward the first letter of each pair (5 items x up to 2 = -10..+10).
+// A tie goes to the side more items leaned to (5 items, so that always decides).
+// 6 or more points reads as clear; less (say five gentle leans) as a lean. score5 puts it on the ±5 scale engine.js uses.
 function typeResult() {
   return PAIRS.map(([dim, a, b]) => {
-    let na = 0; TYPE_Q.filter(q => q.dim === dim).forEach(q => { if (S.ab[q.id] === 'A') na++; });
-    const letter = na >= 2 ? a : b, strength = Math.max(na, 3 - na);
-    return { letter, clear: strength === 3 };
+    const qs = TYPE_Q.filter(q => q.dim === dim), pts = qs.map(q => pointsFor(q, a)), sum = pts.reduce((x, y) => x + y, 0);
+    const more = pts.filter(v => v > 0).length - pts.filter(v => v < 0).length;
+    return { letter: sum > 0 || (sum === 0 && more > 0) ? a : b, clear: Math.abs(sum) >= 6, score5: sum / 2 };
   });
 }
 // Big Five: 2 items per domain, raw 2-10
@@ -167,6 +246,55 @@ function bfResult() {
 const bfLevel = v => v >= 8 ? 'สูง' : v <= 4 ? 'ต่ำ' : 'กลางๆ';
 const bfText = (d, v) => v >= 8 ? B.DOMAINS[d].hi : v <= 4 ? B.DOMAINS[d].lo : B.DOMAINS[d].mid;
 
+// Functions: the short quiz has no function questions, so each function is estimated from the 4 letter scores.
+// Each type gets a weight from how well the letters fit it; a function scores by where it sits in each type's stack (4,3,2,1).
+function fnResult() {
+  const p = {}; PAIRS.forEach(([dim, a, b]) => { const s = TYPE_Q.filter(q => q.dim === dim).reduce((x, q) => x + pointsFor(q, a), 0); p[a] = (s + 10) / 20; p[b] = 1 - p[a]; });
+  const f = { Se: 0, Si: 0, Ne: 0, Ni: 0, Te: 0, Ti: 0, Fe: 0, Fi: 0 };
+  Object.entries(E.TYPES).forEach(([t, st]) => { const w = [...t].reduce((x, l) => x * p[l], 1); st.forEach((fn, i) => f[fn] += w * (4 - i)); });
+  return f;
+}
+// Short plain description of each function, shown on the result screen
+const FDESC = { Se: 'รับรู้สิ่งตรงหน้าไว ทันสถานการณ์ ชอบลงมือและสัมผัสของจริง', Si: 'จำรายละเอียดเก่ง เทียบกับสิ่งที่เคยเจอ ชอบวิธีที่เคยได้ผล', Ne: 'แตกไอเดียเร็ว เห็นทางเป็นไปได้หลายทาง เชื่อมเรื่องต่างๆ เข้าหากัน', Ni: 'มองไกล เห็นภาพรวมว่าเรื่องจะไปจบตรงไหน มักปิ๊งขึ้นมาเอง', Te: 'จัดระบบ ตั้งเป้า วัดผล ทำให้งานเสร็จจริง', Ti: 'คิดหาเหตุผลในหัวให้ลงล็อก อยากเข้าใจว่ามันทำงานยังไง', Fe: 'อ่านบรรยากาศเก่ง ใส่ใจความรู้สึกคนรอบตัว อยากให้ทุกคนโอเค', Fi: 'ยึดคุณค่าในใจตัวเอง รู้ชัดว่าอะไรใช่หรือไม่ใช่สำหรับเรา' };
+function fnView(t) {
+  const f = fnResult(), st = E.TYPES[t], pos = ['ฟังก์ชันหลัก', 'ฟังก์ชันเสริม', 'ฟังก์ชันที่สาม', 'ฟังก์ชันที่สี่'];
+  const top = Math.max(...Object.values(f));
+  return `<h3>ฟังก์ชันของ ${t}</h3><div class="stack">${st.map((fn, i) => `<div><b>${pos[i]}: ${fn}</b> ${esc(E.FNAME[fn])}<br><span>${esc(FDESC[fn])}</span></div>`).join('')}</div>
+    <h3>คะแนนฟังก์ชันทั้ง 8 ตัว</h3>${Object.entries(f).sort((x, y) => y[1] - x[1]).map(([fn, v]) => `<div class="fn${st.includes(fn) ? ' on' : ''}"><b>${fn}</b><div class="bar"><span style="width:${Math.round(v / top * 100)}%"></span></div><small>${Math.round(v / top * 100)}</small></div><p class="fnd">${esc(FDESC[fn])}</p>`).join('')}
+    <p class="note">ฉบับสั้นไม่มีคำถามวัดฟังก์ชันตรงๆ คะแนนนี้คำนวณจากคะแนน 4 ตัวอักษร ฉบับเต็มวัดฟังก์ชันได้ละเอียดกว่า</p>`;
+}
+// Save the result as a picture: drawn on a canvas (no outside library), then shared or downloaded.
+function saveImage(t, T) {
+  const c = document.createElement('canvas'), W = 1080, H = 1350; c.width = W; c.height = H;
+  const g = c.getContext('2d'), font = '"Noto Sans Thai","Sarabun",sans-serif', st = E.TYPES[t];
+  g.fillStyle = '#fff8f2'; g.fillRect(0, 0, W, H);
+  g.textAlign = 'center'; g.fillStyle = '#8a7a70'; g.font = `500 40px ${font}`; g.fillText('ผลของฉัน · รู้จักตัวเองระหว่างรอกาแฟ', W / 2, 130);
+  g.fillStyle = '#E0218A'; g.font = `700 220px ${font}`; g.fillText(t, W / 2, 380);
+  g.fillStyle = '#3a2e28'; g.font = `600 64px ${font}`; g.fillText(T.name, W / 2, 480);
+  g.font = `400 44px ${font}`; g.fillStyle = '#5a4a40';
+  T.str.slice(0, 3).forEach((s, i) => g.fillText('• ' + s, W / 2, 590 + i * 70));
+  const pos = ['หลัก', 'เสริม', 'ที่สาม', 'ที่สี่'];
+  g.fillStyle = '#3a2e28'; g.font = `600 48px ${font}`; g.fillText('ฟังก์ชัน', W / 2, 860);
+  st.forEach((fn, i) => { g.fillStyle = i ? '#5a4a40' : '#E0218A'; g.font = `${i ? 400 : 600} 46px ${font}`; g.fillText(`${pos[i]}: ${fn} ${E.FNAME[fn]}`, W / 2, 950 + i * 75); });
+  g.fillStyle = '#8a7a70'; g.font = `400 36px ${font}`; g.fillText('DRAFT Specialty Coffee Soft Zone', W / 2, 1280);
+  c.toBlob(async blob => {
+    const file = new File([blob], `my-type-${t}.png`, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  }, 'image/png');
+}
+// Per-item breakdown: which way each type question pulled
+function detailView() {
+  return PAIRS.map(([dim, a, b]) => {
+    const qs = TYPE_Q.filter(q => q.dim === dim), sum = qs.reduce((x, q) => x + pointsFor(q, a), 0);
+    const head = sum === 0 ? `${a} กับ ${b} เท่ากัน` : `${sum > 0 ? a : b} ${Math.abs(sum)} คะแนน`;
+    return `<h4>${a} / ${b} · ${head}</h4><ol>${qs.map(q => {
+      const k = S.ab[q.id], p = pointsFor(q, a);
+      const pick = !k ? 'ไม่ได้ตอบ' : `${k[1] === '2' ? 'ใช่เลย' : 'ก็ใช่นะ'} · ${k[0] === 'A' ? q.A : q.B}`;
+      return `<li>${esc(q.q)}<br><small>${esc(pick)}${k ? ` → ${p > 0 ? a : b} +${Math.abs(p)}` : ''}</small></li>`;
+    }).join('')}</ol>`;
+  }).join('');
+}
 function resultView() {
   const L = typeResult(), t = L.map(x => x.letter).join(''), T = R.TYPES[t], bf = bfResult();
   view.innerHTML = `<div class="sec" style="text-align:center">ผลของคุณ</div>
@@ -176,11 +304,15 @@ function resultView() {
     <div class="chips">${T.str.slice(0, 3).map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div>
     <h3>4 ตัวอักษรของคุณ</h3>
     <div class="letters">${L.map(x => `<div class="letter"><b>${x.letter}</b><p>${esc(LETTER[x.letter][0])}<br><span>${esc(LETTER[x.letter][1])}${x.clear ? '' : ' · เอนมาทางนี้เล็กน้อย'}</span></p></div>`).join('')}</div>
+    ${fnView(t)}
+    <details class="detail"><summary>ดูว่าแต่ละข้อดึงไปทางไหน</summary>${detailView()}</details>
     <h3>Big Five: 5 ด้านของคุณ</h3>
     ${B.ORDER.map(d => { const v = bf[d], D = B.DOMAINS[d];
       return `<div class="bf"><div class="h"><span>${esc(D.th)}</span><small>${bfLevel(v)}</small></div><div class="bar"><span style="width:${Math.round((v - 2) / 8 * 100)}%"></span></div><p>${esc(bfText(d, v))}</p></div>`; }).join('')}
     <p class="note">ผลนี้มาจากคำถาม ${TOTAL} ข้อ จึงเป็นภาพคร่าวๆ ถ้าอยากได้ผลละเอียด ลองแบบเต็มได้ที่ลิงก์ด้านล่าง · อิงทฤษฎีไทปของ Jung และ Big Five (IPIP) ไม่ใช่แบบทดสอบ MBTI® อย่างเป็นทางการ และไม่ใช่การวินิจฉัยทางจิตวิทยา</p>
+    <div class="row"><button class="btn" id="save">บันทึกรูปผล</button></div>
     <div class="row"><button class="btn ghost" id="again">ทำใหม่</button><a class="btn" href="./">ลองแบบเต็ม</a></div>`;
+  view.querySelector('#save').onclick = () => saveImage(t, T);
   view.querySelector('#again').onclick = () => { S = fresh(); S.stage = 'type'; render(); };
 }
 
