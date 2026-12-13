@@ -188,7 +188,7 @@ function intro() {
   view.innerHTML = `<div class="sec">ฉบับต้นแบบ · 2 ส่วน</div>
   <h1>รู้จักตัวเองผ่าน 16 ไทป์บุคลิกภาพ</h1>
   <p><b>ส่วนที่ 1 · ไทป์บุคลิกภาพ</b> (ประมาณ 35 ข้อ 7–10 นาที) ได้ไทป์ ลำดับฟังก์ชันการรู้คิด และแนวโน้มแต่ละมิติ ระบบจะถามต่อเฉพาะจุดที่ยังก้ำกึ่ง แล้วให้คุณเลือกคำอธิบายที่ตรงกับตัวเองที่สุด</p>
-  <p><b>ส่วนที่ 2 · Big Five</b> (120 ข้อสั้นๆ 10–15 นาที ทำต่อทีหลังได้) วัดบุคลิกภาพ 5 ด้านหลัก 30 ด้านย่อย ด้วยแบบวัด IPIP-NEO-120 ทำให้รายงาน PDF ละเอียดขึ้นมาก</p>
+  <p><b>ส่วนที่ 2 · Big Five</b> (120 ข้อสั้นๆ 10–15 นาที ทำต่อทีหลังได้) วัดบุคลิกภาพ 5 ด้านหลัก 30 ด้านย่อย ด้วยแบบวัด IPIP-NEO-120 ทำครบแล้วดาวน์โหลดรายงาน PDF ฉบับเต็มได้</p>
   <h3>ก่อนเริ่ม</h3>
   <ul class="small muted">
     <li>ตอบตามที่คุณทำจริงในช่วงเดือนที่ผ่านมา ไม่ใช่ตามที่อยากเป็น หรือที่คิดว่าควรเป็น</li>
@@ -285,7 +285,7 @@ function bfView() {
 function bfSection(bf, type) {
   const answered = S.bf.filter(Boolean).length;
   if (!bf) return `<h3 id="s-bf">Big Five (ส่วนที่ 2)</h3>
-    <div class="pdfbox"><p style="margin-top:0"><b>อยากได้รายงานละเอียดกว่านี้?</b> ทำส่วนที่ 2 อีก 120 ข้อสั้นๆ (10–15 นาที) เพื่อวัด 5 ด้านหลักและ 30 ด้านย่อย แล้วรายงาน PDF จะมีหัวข้อ Big Five และการเทียบกับไทป์ของคุณเพิ่มเข้ามา</p>
+    <div class="pdfbox"><p style="margin-top:0"><b>อยากได้รายงานละเอียดกว่านี้?</b> ทำส่วนที่ 2 อีก 120 ข้อสั้นๆ (10–15 นาที) เพื่อวัด 5 ด้านหลักและ 30 ด้านย่อย ทำครบแล้วดาวน์โหลดรายงาน PDF ฉบับเต็มได้ ทั้งส่วนไทป์ Big Five และการเทียบกับไทป์ของคุณ</p>
     <button class="btn" id="bfgo">${answered ? `ทำส่วนที่ 2 ต่อ (ทำไปแล้ว ${answered}/120)` : 'เริ่มส่วนที่ 2'}</button></div>`;
   const pct = (v, lo, hi) => Math.round((v - lo) / (hi - lo) * 100);
   const facetRows = d => [1, 2, 3, 4, 5, 6].map(k => { const f = d + k, v = bf.facets[f];
@@ -368,7 +368,7 @@ function resultView() {
     ${!S.peek && S.chosen === 'none' ? '<p class="small muted">คุณบอกว่าคำอธิบายไม่ตรงสักข้อ ผลนี้จึงมาจากคะแนนอย่างเดียว ลองอ่านไทป์ใกล้เคียงท้ายรายงานประกอบ</p>' : ''}
     ${S.peek ? '' : scoreNote(mine, r.top3[0])}
     ${S.peek ? '' : compareNote(mine)}
-    ${S.peek || bf ? '' : '<div class="callout small">ผลนี้มาจากส่วนที่ 1 ทำ <b>ส่วนที่ 2 (Big Five 120 ข้อ)</b> ต่อเพื่อให้รายงานและ PDF ละเอียดขึ้นอีก 30 ด้าน <button class="btn ghost sm" data-go="bf">ไปที่ส่วนที่ 2</button></div>'}
+    ${S.peek || bf ? '' : '<div class="callout small">ผลนี้มาจากส่วนที่ 1 ทำ <b>ส่วนที่ 2 (Big Five 120 ข้อ)</b> ต่อเพื่อดูอีก 30 ด้าน และดาวน์โหลดรายงาน PDF ฉบับเต็ม <button class="btn ghost sm" data-go="bf">ไปที่ส่วนที่ 2</button></div>'}
     <nav class="navrow" aria-label="ส่วนของรายงาน">${secs.map(([id, n]) => `<button class="pill" data-go="${id}">${n}</button>`).join('')}</nav>
 
     <h3 id="s-ov">ภาพรวม</h3><p>${esc(T.core)}</p>
@@ -407,10 +407,9 @@ function resultView() {
     ${S.peek ? '' : bfSection(bf, mine)}
 
     <h3>เก็บผลไว้</h3>
-    ${S.peek ? '' : `<div class="pdfbox" id="pdfbox"><label for="pname">ชื่อที่จะแสดงบนรายงาน PDF</label>
+    ${S.peek ? '' : !bf ? '<p class="small muted">รายงาน PDF ฉบับเต็มดาวน์โหลดได้เมื่อทำส่วนที่ 2 ครบ</p>' : `<div class="pdfbox" id="pdfbox"><label for="pname">ชื่อที่จะแสดงบนรายงาน PDF</label>
       <input id="pname" maxlength="60" autocomplete="name" placeholder="เช่น สมชาย ใจดี" value="${esc(S.name || '')}">
-      <button class="btn" id="pdf">ดาวน์โหลดรายงาน PDF${bf ? ' ฉบับเต็ม' : ''}</button>
-      ${bf ? '' : '<p class="small muted" style="margin:8px 0 0">ตอนนี้ PDF จะมีเฉพาะส่วนไทป์ ทำส่วนที่ 2 ให้ครบก่อนเพื่อได้ฉบับเต็มพร้อม Big Five</p>'}
+      <button class="btn" id="pdf">ดาวน์โหลดรายงาน PDF ฉบับเต็ม</button>
       <p class="small muted" id="pdfnote" style="margin:8px 0 0">ชื่อนี้ใช้แค่บนไฟล์ของคุณ ไม่ถูกส่งไปที่ไหน</p></div>`}
     <div class="row" style="justify-content:flex-start"><button class="btn ghost" id="copysum">คัดลอกสรุปผล</button><button class="btn ghost" id="again">ทำใหม่</button></div>
     <div class="toast" id="toast" role="status"></div>
