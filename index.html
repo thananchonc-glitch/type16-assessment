@@ -101,7 +101,12 @@ h3[id]{scroll-margin-top:16px}
 .pd-refs{font-size:12px;line-height:1.5}.pd-refs li{margin-bottom:4px}
 .pd-foot{font-size:11.5px;color:#69707a;border-top:1px solid #dcd8d1;padding-top:8px;margin-top:10px;line-height:1.5}
 @media(max-width:480px){.stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.progress span{transition:none}}
+.tick{--timer:light-dark(#e0218a,#ff5cb0);display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+.tbar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.tbar span{display:block;height:100%;width:100%;background:var(--timer);transition:width .25s linear}
+.tleft{font-size:14px;font-weight:600;color:var(--timer);white-space:nowrap;font-variant-numeric:tabular-nums;max-width:60%}
+.tleft.done{white-space:normal;text-align:right;line-height:1.3}
+@media(prefers-reduced-motion:reduce){.progress span,.tbar span{transition:none}}
 </style>
 </head>
 <body>
@@ -146,12 +151,12 @@ const newOrder = () => [...shuffle(CORE.map(x => x.id)), ...TAIL.map(x => x.id)]
 const SCREEN = () => S.order.map(id => BYID[id]);
 
 let S = load() || fresh();
-function fresh() { return { stage: 'intro', i: 0, ans: {}, extra: {}, open: {}, fu: null, chosen: null, order: newOrder(), prior: '', wish: '', bf: [], bi: 0 }; }
+function fresh() { return { stage: 'intro', i: 0, ans: {}, extra: {}, open: {}, fu: null, chosen: null, order: newOrder(), prior: '', wish: '', bf: [], bi: 0, bfFast: [] }; }
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
     if (s && !(Array.isArray(s.order) && s.order.length === NSTEP && s.order.every(id => BYID[id]))) s.order = [...CORE, ...TAIL].map(x => x.id); // saved before v2.3: keep the order they started with
-    if (s) { s.bf = Array.isArray(s.bf) ? s.bf : []; s.bi = s.bi || 0; }
+    if (s) { s.bf = Array.isArray(s.bf) ? s.bf : []; s.bi = s.bi || 0; s.bfFast = Array.isArray(s.bfFast) ? s.bfFast : []; }
     return s;
   } catch (e) { return null; }
 }
@@ -169,6 +174,7 @@ function setProgress() {
 }
 
 function render() {
+  bfTimerStop();
   setProgress(); save();
   if (S.stage === 'intro') return intro();
   if (S.stage === 'bestfit') return bestfit();
@@ -264,21 +270,48 @@ function priorView() {
   view.querySelector('#next').onclick = advance; bindBack();
 }
 
+// Part 2 timer: each Big Five item gets 6 seconds, so people answer from first feeling.
+// Answering an item for the first time within 6 s counts as fast (S.bfFast[i] = true). Going over only means no
+// fast mark: the answer is kept as given and the scores are worked out exactly as before.
+const BF_LIMIT = 6;
+let bfTimer = null;
+function bfTimerStop() { if (bfTimer) { clearInterval(bfTimer); bfTimer = null; } }
+function bfElapsed() { return S.bfAt ? (Date.now() - S.bfAt.t0) / 1000 : 0; }
+function bfTimerDraw() {
+  const fill = view.querySelector('#tfill'), txt = view.querySelector('#tleft');
+  if (!fill || !txt) return bfTimerStop();
+  const left = Math.max(0, BF_LIMIT - bfElapsed());
+  fill.style.width = (left / BF_LIMIT * 100) + '%';
+  txt.textContent = left > 0 ? Math.ceil(left) + ' วิ' : 'เกิน 6 วินาทีแล้ว ตอบได้ตามปกติ';
+  txt.classList.toggle('done', !left);
+  if (!left) bfTimerStop();
+}
+
 function bfView() {
   const i = S.bi, it = B.ITEMS[i], cur = S.bf[i];
   if (!S.bfStart) S.bfStart = Date.now();
+  if (!S.bfAt || S.bfAt.i !== i) { S.bfAt = { i, t0: Date.now() }; save(); } // a reload keeps the same item's clock
   view.innerHTML = `<div class="sec">ส่วนที่ 2 · Big Five</div>
-    ${i === 0 ? '<p class="small muted">ตอบตามที่คุณเป็นอยู่ทั่วไปในตอนนี้ เทียบกับคนวัยใกล้เคียงกัน ตอบตามความรู้สึกแรก ไม่ต้องคิดนาน ไม่มีคำตอบถูกหรือผิด ปิดแล้วกลับมาทำต่อได้</p>' : ''}
+    ${i === 0 ? '<p class="small muted">ตอบตามที่คุณเป็นอยู่ทั่วไปในตอนนี้ เทียบกับคนวัยใกล้เคียงกัน ตอบตามความรู้สึกแรก ไม่ต้องคิดนาน ไม่มีคำตอบถูกหรือผิด ปิดแล้วกลับมาทำต่อได้</p><p class="small muted">แต่ละข้อมีแถบเวลา 6 วินาที ตอบทันนับเป็นข้อที่ตอบไว ถ้าเกินเวลาก็ยังตอบได้ตามปกติ คำตอบไม่หายและคะแนนไม่ลด</p>' : ''}
+    <div class="tick" aria-hidden="true"><div class="tbar"><span id="tfill"></span></div><span class="tleft" id="tleft">6 วิ</span></div>
     <p class="small muted" style="margin-bottom:2px">ข้อความนี้ตรงกับคุณแค่ไหน</p><h2>${esc(it[0])}</h2>
     <div class="opts likert">${B.SCALE.map(([v, l]) => `<button class="opt ${cur === v ? 'sel' : ''}" data-v="${v}"><b>${v}</b> ${l}</button>`).join('')}</div>
     <div class="row"><button class="btn ghost" id="back">ย้อนกลับ</button><button class="btn ghost" id="pause">พักไว้ก่อน ดูผลส่วนที่ 1</button></div>`;
+  bfTimerDraw();
+  if (bfElapsed() < BF_LIMIT) bfTimer = setInterval(bfTimerDraw, 250);
   view.querySelectorAll('.opt').forEach(b => b.onclick = () => {
-    S.bf[i] = +b.dataset.v; S.bi++;
+    if (S.bf[i] == null && S.bfFast[i] == null) S.bfFast[i] = bfElapsed() <= BF_LIMIT; // first answer only
+    S.bf[i] = +b.dataset.v; S.bi++; S.bfAt = null;
     if (S.bi >= 120) { S.bi = 119; S.bfSecs = Math.round((Date.now() - S.bfStart) / 1000); S.stage = 'result'; S.peek = null; }
     render(); window.scrollTo(0, 0);
   });
-  view.querySelector('#back').onclick = () => { if (S.bi > 0) S.bi--; else S.stage = 'result'; render(); };
-  view.querySelector('#pause').onclick = () => { S.stage = 'result'; render(); window.scrollTo(0, 0); };
+  view.querySelector('#back').onclick = () => { S.bfAt = null; if (S.bi > 0) S.bi--; else S.stage = 'result'; render(); };
+  view.querySelector('#pause').onclick = () => { S.bfAt = null; S.stage = 'result'; render(); window.scrollTo(0, 0); };
+}
+// How many items were answered within 6 s, out of the items that had the timer (older saved answers have none)
+function bfFastText() {
+  const timed = S.bfFast.filter(v => v != null).length, fast = S.bfFast.filter(v => v === true).length;
+  return timed ? `ตอบทันใน 6 วินาที ${fast} จาก ${timed} ข้อ` : '';
 }
 
 // Big Five part of the result page. bf = BigFive.score(...) or null when part 2 is not finished.
@@ -303,7 +336,8 @@ function bfSection(bf, type) {
     <h3>ไทป์ของคุณเทียบกับ Big Five</h3>
     <table class="cmp"><tr><th>ไทป์</th><th>Big Five</th><th>ผล</th></tr>
     ${cmp.map(c => `<tr><td><b>${c.letter}</b></td><td>${esc(B.DOMAINS[c.d].th)} ${c.level}</td><td>${mark[c.status]}<br><span class="small muted">${esc(c.note)}</span></td></tr>`).join('')}</table>
-    <p class="small muted">Big Five ไม่มีด้านไหนตรงกับ "ความไวต่ออารมณ์" ในระบบ 16 ไทป์ จึงเป็นข้อมูลที่ไทป์บอกไม่ได้${bfQuality(bf) ? ' · ' + bfQuality(bf) : ''}</p>`;
+    <p class="small muted">Big Five ไม่มีด้านไหนตรงกับ "ความไวต่ออารมณ์" ในระบบ 16 ไทป์ จึงเป็นข้อมูลที่ไทป์บอกไม่ได้${bfQuality(bf) ? ' · ' + bfQuality(bf) : ''}</p>
+    ${bfFastText() ? `<p class="small"><b>ความไวในการตอบ:</b> ${bfFastText()} (ใช้ดูเฉยๆ ไม่มีผลกับคะแนน)</p>` : ''}`;
 }
 function bfQuality(bf) {
   const notes = [];
@@ -464,7 +498,7 @@ function resultView() {
       } finally { pb.disabled = false; }
     };
   }
-  view.querySelector('#copy').onclick = () => copyText(JSON.stringify({ v: E.version, auto: r.top3[0], top3: r.top3, chosen: S.chosen, prior: S.prior || null, wish: S.wish || null, order: S.order, dims: r.dims, ans: S.ans, extra: S.extra, open: S.open, bf: S.bf.join(''), bfSecs: S.bfSecs || null }));
+  view.querySelector('#copy').onclick = () => copyText(JSON.stringify({ v: E.version, auto: r.top3[0], top3: r.top3, chosen: S.chosen, prior: S.prior || null, wish: S.wish || null, order: S.order, dims: r.dims, ans: S.ans, extra: S.extra, open: S.open, bf: S.bf.join(''), bfSecs: S.bfSecs || null, bfFast: S.bfFast.filter(v => v === true).length }));
 }
 
 render();
