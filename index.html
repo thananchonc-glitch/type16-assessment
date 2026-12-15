@@ -474,7 +474,7 @@ function resultView() {
       if (!name) { note.textContent = 'กรอกชื่อก่อนนะ'; inp.focus(); return; }
       pb.disabled = true;
       try {
-        const blob = await window.ReportPDF.build({ name, type: mine, r, E, R, B, bf, quality: bf && bfQuality(bf) }, (i, n) => { note.textContent = `กำลังสร้างรายงาน… ${i}/${n}`; });
+        const blob = await window.ReportPDF.build({ name, type: mine, r, E, R, B, bf, quality: bf && bfQuality(bf), fast: bf && bfFastText() }, (i, n) => { note.textContent = `กำลังสร้างรายงาน… ${i}/${n}`; });
         const safe = name.replace(/[\\/:*?"<>|]/g, '').slice(0, 60), fname = `รายงานบุคลิกภาพ-${mine}-${safe}.pdf`;
         if (!inClaude()) { // ordinary website: plain browser download
           const url = URL.createObjectURL(blob), a = document.createElement('a');

@@ -16,7 +16,7 @@
 
   // One string of HTML per block; a block never splits across pages unless it is taller than a page.
   // Layout follows the project's full personality profile: header card, numbered sections, Big Five tables, method, sources.
-  function blocks({ name, type, r, E, R, B, bf, quality }) {
+  function blocks({ name, type, r, E, R, B, bf, quality, fast }) {
     const T = R.TYPES[type], st = E.TYPES[type], temp = R.TEMPS[R.tempOf(type)], style = R.styleOf(type), grip = R.GRIP[st[3]];
     const sub = R.subtype(r.dims, bf && bf.domains);
     const date = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -72,7 +72,8 @@
     if (bf) {
       out.push(`${H('Big Five (IPIP-NEO-120)')}<p>แบบวัด 120 ข้อ 5 ด้านหลัก 30 ด้านย่อย ด้านย่อยละ 4 ข้อ <span class="pd-muted">ระดับอ่านจากคะแนนดิบ: ด้านย่อย ต่ำ 4–9 · กลาง 10–14 · สูง 15–20 · ด้านหลัก 24–120 ไม่มีระดับไหนดีหรือแย่กว่ากัน</span></p>
         <table><tr><th style="width:34%">ด้านหลัก</th><th style="width:14%">ระดับ</th><th>คะแนน</th><th style="width:10%" class="r">24–120</th></tr>
-        ${B.ORDER.map(d => `<tr><td>${esc(B.DOMAINS[d].th)}<br><span class="pd-muted">${B.DOMAINS[d].en}</span></td><td>${B.domainLevel(bf.domains[d])}</td><td>${bar(pct(bf.domains[d], 24, 120))}</td><td class="r">${bf.domains[d]}/120</td></tr>`).join('')}</table>`);
+        ${B.ORDER.map(d => `<tr><td>${esc(B.DOMAINS[d].th)}<br><span class="pd-muted">${B.DOMAINS[d].en}</span></td><td>${B.domainLevel(bf.domains[d])}</td><td>${bar(pct(bf.domains[d], 24, 120))}</td><td class="r">${bf.domains[d]}/120</td></tr>`).join('')}</table>
+        ${fast ? `<p><b>ความไวในการตอบ:</b> ${esc(fast)} <span class="pd-muted">แต่ละข้อมีเวลา 6 วินาทีให้ตอบตามความรู้สึกแรก ใช้ดูประกอบเท่านั้น ไม่มีผลกับคะแนน</span></p>` : ''}`);
       B.ORDER.forEach(d => out.push(`<h3>${esc(B.DOMAINS[d].th)} <span class="pd-muted">${B.DOMAINS[d].en} · ${B.domainLevel(bf.domains[d])}</span></h3>
         <p class="pd-muted">${esc(B.DOMAINS[d].what)}</p>
         <table><tr><th style="width:30%">ด้านย่อย</th><th style="width:9%">ระดับ</th><th style="width:20%">คะแนน</th><th style="width:7%" class="r">4–20</th><th>ความหมายสำหรับคุณ</th></tr>
