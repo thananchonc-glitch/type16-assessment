@@ -279,7 +279,7 @@ function saveImage(t, T) {
   g.fillStyle = '#3a2e28'; g.font = `600 48px ${font}`; g.fillText('ฟังก์ชัน', W / 2, 860);
   st.forEach((fn, i) => { g.fillStyle = i ? '#5a4a40' : '#E0218A'; g.font = `${i ? 400 : 600} 46px ${font}`; g.fillText(`${pos[i]}: ${fn} ${E.FNAME[fn]}`, W / 2, 950 + i * 75); });
   g.fillStyle = '#8a7a70'; g.font = `400 30px ${font}`;
-  g.fillText('ผลนี้มาจากแบบทดสอบฉบับเร็ว ถ้าอยากรู้จักตัวเองให้ชัดขึ้น', W / 2, 1232); g.fillText('ลองทำแบบเต็มต่อได้เลย', W / 2, 1270);
+  g.fillText('ผลนี้มาจากแบบทดสอบฉบับเร็ว ถ้าอยากรู้จักตัวเองให้ชัดขึ้น', W / 2, 1232); g.fillText('และได้ผลเป็นไฟล์ PDF ลองทำแบบเต็มต่อได้เลย', W / 2, 1270);
   g.font = `400 36px ${font}`; g.fillText('DRAFT Specialty Coffee Soft Zone', W / 2, 1318);
   c.toBlob(async blob => {
     const file = new File([blob], `my-type-${t}.png`, { type: 'image/png' });
@@ -306,7 +306,7 @@ function resultView() {
     <p class="tname">${esc(T.name)}</p>
     <p class="lead">${esc(E.DESC[t])}</p>
     <div class="chips">${T.str.slice(0, 3).map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div>
-    <p class="invite">ผลนี้มาจากแบบทดสอบฉบับเร็ว ถ้าอยากรู้จักตัวเองให้ชัดขึ้น ลองทำ<a href="./">แบบเต็ม</a>ต่อได้เลย</p>
+    <p class="invite">ผลนี้มาจากแบบทดสอบฉบับเร็ว ถ้าอยากรู้จักตัวเองให้ชัดขึ้นและได้ผลเป็นไฟล์ PDF ลองทำ<a href="./">แบบเต็ม</a>ต่อได้เลย</p>
     <h3>4 ตัวอักษรของคุณ</h3>
     <div class="letters">${L.map(x => `<div class="letter"><b>${x.letter}</b><p>${esc(LETTER[x.letter][0])}<br><span>${esc(LETTER[x.letter][1])}${x.clear ? '' : ' · เอนมาทางนี้เล็กน้อย'}</span></p></div>`).join('')}</div>
     ${fnView(t)}
