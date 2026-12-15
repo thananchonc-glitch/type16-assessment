@@ -114,6 +114,7 @@ h3[id]{scroll-margin-top:16px}
   <div class="top" id="top" hidden><div class="progress"><span id="bar" style="width:0"></span></div><span class="label" id="count"></span></div>
   <div class="card" id="view"><p>กำลังโหลดแบบประเมิน…</p></div>
 </main>
+<script src="gate.js" data-key="type16-proto-v21"></script>
 <script src="engine.js"></script>
 <script src="report.js"></script>
 <script src="bigfive.js"></script>
@@ -501,7 +502,8 @@ function resultView() {
   view.querySelector('#copy').onclick = () => copyText(JSON.stringify({ v: E.version, auto: r.top3[0], top3: r.top3, chosen: S.chosen, prior: S.prior || null, wish: S.wish || null, order: S.order, dims: r.dims, ans: S.ans, extra: S.extra, open: S.open, bf: S.bf.join(''), bfSecs: S.bfSecs || null, bfFast: S.bfFast.filter(v => v === true).length }));
 }
 
-render();
+// Links from the shop QR work for one hour after the scan (gate.js)
+if (!window.T16Gate || T16Gate.allowed) render(); else T16Gate.block();
 }
 </script>
 </body>
